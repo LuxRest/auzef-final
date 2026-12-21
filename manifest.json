@@ -1,0 +1,842 @@
+﻿[
+    {
+        "course":  "bilgi",
+        "cat":  "Deneme",
+        "title":  "Çözümlü Örnek Final Soruları",
+        "mb":  0.2,
+        "url":  "pdfs/bilgi/ornek_deneme.pdf",
+        "fileName":  "ornek_deneme.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Sunum",
+        "title":  "1. Bilgi Teknolojilerine Giriş (Sunum)",
+        "mb":  1.59,
+        "url":  "pdfs/bilgi/u01_sunum.pdf",
+        "fileName":  "u01_sunum.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Ünite",
+        "title":  "1. Bilgi Teknolojilerine Giriş (Ünite)",
+        "mb":  0.48,
+        "url":  "pdfs/bilgi/u01_unite.pdf",
+        "fileName":  "u01_unite.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Sunum",
+        "title":  "2. Yazılım ve Donanım (Sunum)",
+        "mb":  1.57,
+        "url":  "pdfs/bilgi/u02_sunum.pdf",
+        "fileName":  "u02_sunum.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Ünite",
+        "title":  "2. Yazılım ve Donanım (Ünite)",
+        "mb":  8.91,
+        "url":  "pdfs/bilgi/u02_unite.pdf",
+        "fileName":  "u02_unite.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Sunum",
+        "title":  "3. Ofis Uygulamaları (Sunum)",
+        "mb":  1.66,
+        "url":  "pdfs/bilgi/u03_sunum.pdf",
+        "fileName":  "u03_sunum.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Ünite",
+        "title":  "3. Ofis Uygulamaları (Ünite)",
+        "mb":  0.23,
+        "url":  "pdfs/bilgi/u03_unite.pdf",
+        "fileName":  "u03_unite.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Sunum",
+        "title":  "4. Ağ ve İnternet (Sunum)",
+        "mb":  2.34,
+        "url":  "pdfs/bilgi/u04_sunum.pdf",
+        "fileName":  "u04_sunum.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Ünite",
+        "title":  "4. Ağ ve İnternet (Ünite)",
+        "mb":  4.5,
+        "url":  "pdfs/bilgi/u04_unite.pdf",
+        "fileName":  "u04_unite.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Sunum",
+        "title":  "5. İnternet Uygulamaları (Sunum)",
+        "mb":  1.61,
+        "url":  "pdfs/bilgi/u05_sunum.pdf",
+        "fileName":  "u05_sunum.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Ünite",
+        "title":  "5. İnternet Uygulamaları (Ünite)",
+        "mb":  0.9,
+        "url":  "pdfs/bilgi/u05_unite.pdf",
+        "fileName":  "u05_unite.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Sunum",
+        "title":  "6. Bilgi Sistemleri (Sunum)",
+        "mb":  2.29,
+        "url":  "pdfs/bilgi/u06_sunum.pdf",
+        "fileName":  "u06_sunum.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Ünite",
+        "title":  "6. Bilgi Sistemleri (Ünite)",
+        "mb":  1.73,
+        "url":  "pdfs/bilgi/u06_unite.pdf",
+        "fileName":  "u06_unite.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Sunum",
+        "title":  "7. Güvenlik ve Etik (Sunum)",
+        "mb":  2.08,
+        "url":  "pdfs/bilgi/u07_sunum.pdf",
+        "fileName":  "u07_sunum.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Ünite",
+        "title":  "7. Güvenlik ve Etik (Ünite)",
+        "mb":  0.94,
+        "url":  "pdfs/bilgi/u07_unite.pdf",
+        "fileName":  "u07_unite.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Sunum",
+        "title":  "8. Bilgi Teknolojilerinde Güncel Yaklaşımlar (Sunum)",
+        "mb":  2.02,
+        "url":  "pdfs/bilgi/u08_sunum.pdf",
+        "fileName":  "u08_sunum.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "Ünite",
+        "title":  "8. Bilgi Teknolojilerinde Güncel Yaklaşımlar (Ünite)",
+        "mb":  1.61,
+        "url":  "pdfs/bilgi/u08_unite.pdf",
+        "fileName":  "u08_unite.pdf"
+    },
+    {
+        "course":  "bilgi",
+        "cat":  "eKitap",
+        "title":  "Ders e-Kitabı (Tüm Üniteler + Sorular)",
+        "mb":  18.72,
+        "url":  "pdfs/bilgi/ekitap.pdf",
+        "fileName":  "ekitap.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "eKitap",
+        "title":  "Ders e-Kitabı (Tüm Üniteler + Sorular)",
+        "mb":  2.74,
+        "url":  "pdfs/halkla/ekitap.pdf",
+        "fileName":  "ekitap.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "1. Halkla İlişkiler Disiplini (Sunum)",
+        "mb":  3.42,
+        "url":  "pdfs/halkla/u01_sunum.pdf",
+        "fileName":  "u01_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "1. Halkla İlişkiler Disiplini (Ünite)",
+        "mb":  0.27,
+        "url":  "pdfs/halkla/u01_unite.pdf",
+        "fileName":  "u01_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "10. Kurumsal Sosyal Sorumluluk ve Sponsorluk (Sunum)",
+        "mb":  7.6,
+        "url":  "pdfs/halkla/u10_sunum.pdf",
+        "fileName":  "u10_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "10. Kurumsal Sosyal Sorumluluk ve Sponsorluk (Ünite)",
+        "mb":  0.34,
+        "url":  "pdfs/halkla/u10_unite.pdf",
+        "fileName":  "u10_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "11. Etkinlik Yönetimi (Sunum)",
+        "mb":  7.1,
+        "url":  "pdfs/halkla/u11_sunum.pdf",
+        "fileName":  "u11_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "11. Etkinlik Yönetimi (Ünite)",
+        "mb":  0.31,
+        "url":  "pdfs/halkla/u11_unite.pdf",
+        "fileName":  "u11_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "12. Halkla İlişkilerde Sosyal Medya Yönetimi (Sunum)",
+        "mb":  6.86,
+        "url":  "pdfs/halkla/u12_sunum.pdf",
+        "fileName":  "u12_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "12. Halkla İlişkilerde Sosyal Medya Yönetimi (Ünite)",
+        "mb":  0.23,
+        "url":  "pdfs/halkla/u12_unite.pdf",
+        "fileName":  "u12_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "13. Halkla İlişkiler Yazarlığı (Sunum)",
+        "mb":  3.68,
+        "url":  "pdfs/halkla/u13_sunum.pdf",
+        "fileName":  "u13_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "13. Halkla İlişkiler Yazarlığı (Ünite)",
+        "mb":  0.16,
+        "url":  "pdfs/halkla/u13_unite.pdf",
+        "fileName":  "u13_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "14. Halkla İlişkiler ve Etik (Sunum)",
+        "mb":  6.2,
+        "url":  "pdfs/halkla/u14_sunum.pdf",
+        "fileName":  "u14_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "14. Halkla İlişkiler ve Etik (Ünite)",
+        "mb":  0.19,
+        "url":  "pdfs/halkla/u14_unite.pdf",
+        "fileName":  "u14_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "2. Kurum İçi Halkla İlişkiler ve Çalışan İlişkileri (Sunum)",
+        "mb":  4.49,
+        "url":  "pdfs/halkla/u02_sunum.pdf",
+        "fileName":  "u02_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "2. Kurum İçi Halkla İlişkiler ve Çalışan İlişkileri (Ünite)",
+        "mb":  0.32,
+        "url":  "pdfs/halkla/u02_unite.pdf",
+        "fileName":  "u02_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "3. Kültürlerarası İletişim ve Halkla İlişkiler (Sunum)",
+        "mb":  8.68,
+        "url":  "pdfs/halkla/u03_sunum.pdf",
+        "fileName":  "u03_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "3. Kültürlerarası İletişim ve Halkla İlişkiler (Ünite)",
+        "mb":  0.26,
+        "url":  "pdfs/halkla/u03_unite.pdf",
+        "fileName":  "u03_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "4. Stratejik Karar Alma Fonksiyonunun Halkla İlişkiler Uygulayıcılarının Rolleriyle İlişkisi (Sunum)",
+        "mb":  8.23,
+        "url":  "pdfs/halkla/u04_sunum.pdf",
+        "fileName":  "u04_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "4. Stratejik Karar Alma Fonksiyonunun Halkla İlişkiler Uygulayıcılarının Rolleriyle İlişkisi (Ünite)",
+        "mb":  0.25,
+        "url":  "pdfs/halkla/u04_unite.pdf",
+        "fileName":  "u04_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "5. Halkla İlişkilerde İmaj Yönetimi (Sunum)",
+        "mb":  5.32,
+        "url":  "pdfs/halkla/u05_sunum.pdf",
+        "fileName":  "u05_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "5. Halkla İlişkilerde İmaj Yönetimi (Ünite)",
+        "mb":  0.25,
+        "url":  "pdfs/halkla/u05_unite.pdf",
+        "fileName":  "u05_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "6. Kriz Yönetimi, Risk İletişimi ve Sorun Yönetimi (Sunum)",
+        "mb":  6.05,
+        "url":  "pdfs/halkla/u06_sunum.pdf",
+        "fileName":  "u06_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "6. Kriz Yönetimi, Risk İletişimi ve Sorun Yönetimi (Ünite)",
+        "mb":  0.25,
+        "url":  "pdfs/halkla/u06_unite.pdf",
+        "fileName":  "u06_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "7. Kamu Sektöründe Halkla İlişkiler (Sunum)",
+        "mb":  11.04,
+        "url":  "pdfs/halkla/u07_sunum.pdf",
+        "fileName":  "u07_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "7. Kamu Sektöründe Halkla İlişkiler (Ünite)",
+        "mb":  0.2,
+        "url":  "pdfs/halkla/u07_unite.pdf",
+        "fileName":  "u07_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "8. Halkla İlişkilerde İlişki Yönetimi (Sunum)",
+        "mb":  11.16,
+        "url":  "pdfs/halkla/u08_sunum.pdf",
+        "fileName":  "u08_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "8. Halkla İlişkilerde İlişki Yönetimi (Ünite)",
+        "mb":  0.2,
+        "url":  "pdfs/halkla/u08_unite.pdf",
+        "fileName":  "u08_unite.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Sunum",
+        "title":  "9. Marka İletişimi Yönetimi (Sunum)",
+        "mb":  13.11,
+        "url":  "pdfs/halkla/u09_sunum.pdf",
+        "fileName":  "u09_sunum.pdf"
+    },
+    {
+        "course":  "halkla",
+        "cat":  "Ünite",
+        "title":  "9. Marka İletişimi Yönetimi (Ünite)",
+        "mb":  0.23,
+        "url":  "pdfs/halkla/u09_unite.pdf",
+        "fileName":  "u09_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "eKitap",
+        "title":  "Ders e-Kitabı (Tüm Üniteler + Sorular)",
+        "mb":  38.51,
+        "url":  "pdfs/tibbi/ekitap.pdf",
+        "fileName":  "ekitap.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "1. Tıbbi Dokümantasyonla İlgili Temel Kavramlar (Sunum)",
+        "mb":  4.63,
+        "url":  "pdfs/tibbi/u01_sunum.pdf",
+        "fileName":  "u01_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "1. Tıbbi Dokümantasyonla İlgili Temel Kavramlar (Ünite)",
+        "mb":  1.97,
+        "url":  "pdfs/tibbi/u01_unite.pdf",
+        "fileName":  "u01_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "10. Yataklı Tedavi Kurumları Bildirim Formları (Sunum)",
+        "mb":  2.9,
+        "url":  "pdfs/tibbi/u10_sunum.pdf",
+        "fileName":  "u10_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "10. Yataklı Tedavi Kurumları Bildirim Formları (Ünite)",
+        "mb":  0.54,
+        "url":  "pdfs/tibbi/u10_unite.pdf",
+        "fileName":  "u10_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "11. Hasta Kayıt İşlemleri (ayaktan ve Yatan Hasta) (Sunum)",
+        "mb":  3.26,
+        "url":  "pdfs/tibbi/u11_sunum.pdf",
+        "fileName":  "u11_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "11. Hasta Kayıt İşlemleri (ayaktan ve Yatan Hasta) (Ünite)",
+        "mb":  0.22,
+        "url":  "pdfs/tibbi/u11_unite.pdf",
+        "fileName":  "u11_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "12. Hastane Bilgi Sistemleri (Sunum)",
+        "mb":  3.7,
+        "url":  "pdfs/tibbi/u12_sunum.pdf",
+        "fileName":  "u12_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "12. Hastane Bilgi Sistemleri (Ünite)",
+        "mb":  0.36,
+        "url":  "pdfs/tibbi/u12_unite.pdf",
+        "fileName":  "u12_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "13. Sağlıkta E-dönüşüm (Sunum)",
+        "mb":  5.26,
+        "url":  "pdfs/tibbi/u13_sunum.pdf",
+        "fileName":  "u13_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "13. Sağlıkta E-dönüşüm (Ünite)",
+        "mb":  0.7,
+        "url":  "pdfs/tibbi/u13_unite.pdf",
+        "fileName":  "u13_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "14. Hastalıklarda Sınıflandırma Sistemleri (Sunum)",
+        "mb":  3.46,
+        "url":  "pdfs/tibbi/u14_sunum.pdf",
+        "fileName":  "u14_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "14. Hastalıklarda Sınıflandırma Sistemleri (Ünite)",
+        "mb":  1.96,
+        "url":  "pdfs/tibbi/u14_unite.pdf",
+        "fileName":  "u14_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "2. Tıbbi Dokümantasyonun Tarihçesi ve Tıbbi Sekreterlik Gelişimi (Sunum)",
+        "mb":  3.61,
+        "url":  "pdfs/tibbi/u02_sunum.pdf",
+        "fileName":  "u02_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "2. Tıbbi Dokümantasyonun Tarihçesi ve Tıbbi Sekreterlik Gelişimi (Ünite)",
+        "mb":  16.87,
+        "url":  "pdfs/tibbi/u02_unite.pdf",
+        "fileName":  "u02_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "3. Tıbbi Dokümanların Hukuki Yönü (Sunum)",
+        "mb":  2.42,
+        "url":  "pdfs/tibbi/u03_sunum.pdf",
+        "fileName":  "u03_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "3. Tıbbi Dokümanların Hukuki Yönü (Ünite)",
+        "mb":  4.71,
+        "url":  "pdfs/tibbi/u03_unite.pdf",
+        "fileName":  "u03_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "4. Tıbbi Doküman ve Rapor Türleri (Sunum)",
+        "mb":  2.52,
+        "url":  "pdfs/tibbi/u04_sunum.pdf",
+        "fileName":  "u04_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "4. Tıbbi Doküman ve Rapor Türleri (Ünite)",
+        "mb":  0.87,
+        "url":  "pdfs/tibbi/u04_unite.pdf",
+        "fileName":  "u04_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "5. Hasta Dosyaları Arşivi (Sunum)",
+        "mb":  3.07,
+        "url":  "pdfs/tibbi/u05_sunum.pdf",
+        "fileName":  "u05_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "5. Hasta Dosyaları Arşivi (Ünite)",
+        "mb":  9.91,
+        "url":  "pdfs/tibbi/u05_unite.pdf",
+        "fileName":  "u05_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "6. Arşiv Hizmetleri Yönetimi ve Arşivlerin Çevresel Faktörlerden Korunması (Sunum)",
+        "mb":  3.62,
+        "url":  "pdfs/tibbi/u06_sunum.pdf",
+        "fileName":  "u06_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "6. Arşiv Hizmetleri Yönetimi ve Arşivlerin Çevresel Faktörlerden Korunması (Ünite)",
+        "mb":  0.7,
+        "url":  "pdfs/tibbi/u06_unite.pdf",
+        "fileName":  "u06_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "7. Hasta Dosyaları ve Sağlık Kayıtları (Sunum)",
+        "mb":  2.5,
+        "url":  "pdfs/tibbi/u07_sunum.pdf",
+        "fileName":  "u07_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "7. Hasta Dosyaları ve Sağlık Kayıtları (Ünite)",
+        "mb":  0.24,
+        "url":  "pdfs/tibbi/u07_unite.pdf",
+        "fileName":  "u07_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "8. Kişisel Sağlık Kayıtlarının ve Tıbbi Bilgilerin Gizliliği ve Arşiv Malzemelerinin Saklanma Süreleri, Ayıklama ve İmha İşlemleri (Sunum)",
+        "mb":  2.69,
+        "url":  "pdfs/tibbi/u08_sunum.pdf",
+        "fileName":  "u08_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "8. Kişisel Sağlık Kayıtlarının ve Tıbbi Bilgilerin Gizliliği ve Arşiv Malzemelerinin Saklanma Süreleri, Ayıklama ve İmha İşlemleri (Ünite)",
+        "mb":  0.3,
+        "url":  "pdfs/tibbi/u08_unite.pdf",
+        "fileName":  "u08_unite.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Sunum",
+        "title":  "9. Yataksız Tedavi Kurumları Bildirim Formları (Sunum)",
+        "mb":  3.92,
+        "url":  "pdfs/tibbi/u09_sunum.pdf",
+        "fileName":  "u09_sunum.pdf"
+    },
+    {
+        "course":  "tibbi",
+        "cat":  "Ünite",
+        "title":  "9. Yataksız Tedavi Kurumları Bildirim Formları (Ünite)",
+        "mb":  0.41,
+        "url":  "pdfs/tibbi/u09_unite.pdf",
+        "fileName":  "u09_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "eKitap",
+        "title":  "Ders e-Kitabı (Tüm Üniteler + Sorular)",
+        "mb":  12.73,
+        "url":  "pdfs/istatistik/ekitap.pdf",
+        "fileName":  "ekitap.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "1. İstatistiğin Tanımı Konusu ve Temel Kavramlar (Sunum)",
+        "mb":  1.71,
+        "url":  "pdfs/istatistik/u01_sunum.pdf",
+        "fileName":  "u01_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "1. İstatistiğin Tanımı Konusu ve Temel Kavramlar (Ünite)",
+        "mb":  0.24,
+        "url":  "pdfs/istatistik/u01_unite.pdf",
+        "fileName":  "u01_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "10. Olasılık – Temel Kavramlar (Sunum)",
+        "mb":  4.08,
+        "url":  "pdfs/istatistik/u10_sunum.pdf",
+        "fileName":  "u10_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "10. Olasılık – Temel Kavramlar (Ünite)",
+        "mb":  2.36,
+        "url":  "pdfs/istatistik/u10_unite.pdf",
+        "fileName":  "u10_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "11. Olasılık - Tesadüfi Değişken, Olasılık Dağılımı ve Beklenen Değer (Sunum)",
+        "mb":  1.61,
+        "url":  "pdfs/istatistik/u11_sunum.pdf",
+        "fileName":  "u11_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "11. Olasılık - Tesadüfi Değişken, Olasılık Dağılımı ve Beklenen Değer (Ünite)",
+        "mb":  0.37,
+        "url":  "pdfs/istatistik/u11_unite.pdf",
+        "fileName":  "u11_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "12. Normal Dağılım (Sunum)",
+        "mb":  2.98,
+        "url":  "pdfs/istatistik/u12_sunum.pdf",
+        "fileName":  "u12_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "12. Normal Dağılım (Ünite)",
+        "mb":  3.6,
+        "url":  "pdfs/istatistik/u12_unite.pdf",
+        "fileName":  "u12_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "13. Basit İndeksler (Sunum)",
+        "mb":  1.82,
+        "url":  "pdfs/istatistik/u13_sunum.pdf",
+        "fileName":  "u13_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "13. Basit İndeksler (Ünite)",
+        "mb":  0.25,
+        "url":  "pdfs/istatistik/u13_unite.pdf",
+        "fileName":  "u13_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "14. Bileşik İndeksler (Sunum)",
+        "mb":  2.33,
+        "url":  "pdfs/istatistik/u14_sunum.pdf",
+        "fileName":  "u14_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "14. Bileşik İndeksler (Ünite)",
+        "mb":  2.51,
+        "url":  "pdfs/istatistik/u14_unite.pdf",
+        "fileName":  "u14_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "2. Birim, Vasıf, Şık Kavramları ve Verinin Ölçüm Düzeyi (Sunum)",
+        "mb":  1.24,
+        "url":  "pdfs/istatistik/u02_sunum.pdf",
+        "fileName":  "u02_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "2. Birim, Vasıf, Şık Kavramları ve Verinin Ölçüm Düzeyi (Ünite)",
+        "mb":  0.22,
+        "url":  "pdfs/istatistik/u02_unite.pdf",
+        "fileName":  "u02_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "3. Verilerin Düzenlenmesinde Tasnif ve Gruplama (Sunum)",
+        "mb":  1.16,
+        "url":  "pdfs/istatistik/u03_sunum.pdf",
+        "fileName":  "u03_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "3. Verilerin Düzenlenmesinde Tasnif ve Gruplama (Ünite)",
+        "mb":  0.32,
+        "url":  "pdfs/istatistik/u03_unite.pdf",
+        "fileName":  "u03_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "4. Verilerin Düzenlenmesinde Seriler ve Grafikler (Sunum)",
+        "mb":  1.27,
+        "url":  "pdfs/istatistik/u04_sunum.pdf",
+        "fileName":  "u04_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "4. Verilerin Düzenlenmesinde Seriler ve Grafikler (Ünite)",
+        "mb":  0.89,
+        "url":  "pdfs/istatistik/u04_unite.pdf",
+        "fileName":  "u04_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "5. Analitik Ortalamalar – Aritmetik Ortalama (Sunum)",
+        "mb":  1.51,
+        "url":  "pdfs/istatistik/u05_sunum.pdf",
+        "fileName":  "u05_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "5. Analitik Ortalamalar – Aritmetik Ortalama (Ünite)",
+        "mb":  0.45,
+        "url":  "pdfs/istatistik/u05_unite.pdf",
+        "fileName":  "u05_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "6. Analitik Ortalamalar – Geometrik ve Kareli Ortalamalar (Sunum)",
+        "mb":  1.68,
+        "url":  "pdfs/istatistik/u06_sunum.pdf",
+        "fileName":  "u06_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "6. Analitik Ortalamalar – Geometrik ve Kareli Ortalamalar (Ünite)",
+        "mb":  0.37,
+        "url":  "pdfs/istatistik/u06_unite.pdf",
+        "fileName":  "u06_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "7. Verilerin Özetlenmesi_ Analitik Olmayan Ortalamalar (Sunum)",
+        "mb":  3.69,
+        "url":  "pdfs/istatistik/u07_sunum.pdf",
+        "fileName":  "u07_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "7. Verilerin Özetlenmesi_ Analitik Olmayan Ortalamalar (Ünite)",
+        "mb":  0.71,
+        "url":  "pdfs/istatistik/u07_unite.pdf",
+        "fileName":  "u07_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "8. Dağılma Ölçüleri (Sunum)",
+        "mb":  3.22,
+        "url":  "pdfs/istatistik/u08_sunum.pdf",
+        "fileName":  "u08_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "8. Dağılma Ölçüleri (Ünite)",
+        "mb":  0.6,
+        "url":  "pdfs/istatistik/u08_unite.pdf",
+        "fileName":  "u08_unite.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Sunum",
+        "title":  "9. Nispi Dağılma Ölçüleri (Sunum)",
+        "mb":  1.84,
+        "url":  "pdfs/istatistik/u09_sunum.pdf",
+        "fileName":  "u09_sunum.pdf"
+    },
+    {
+        "course":  "istatistik",
+        "cat":  "Ünite",
+        "title":  "9. Nispi Dağılma Ölçüleri (Ünite)",
+        "mb":  0.76,
+        "url":  "pdfs/istatistik/u09_unite.pdf",
+        "fileName":  "u09_unite.pdf"
+    }
+]
