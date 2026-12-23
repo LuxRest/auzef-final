@@ -5,27 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AUZEF Final — Kolay Çalışma Merkezi (4 Ders)</title>
   <style>
+    :root {
+      --bg: #F4F6FB;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --surface-hover: #EFF6FF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #DBEAFE;
+      --accent-text: #1D4ED8;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --green-border: #10B981;
+      --green-text: #065F46;
+      --red-soft: #FEF2F2;
+      --red-border: #EF4444;
+      --red-text: #991B1B;
+      --trap-bg: #FFFBEB;
+      --trap-border: #FDE68A;
+      --trap-title: #B45309;
+      --trap-text: #78350F;
+      --code-bg: #F1F5F9;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --course-active-bg: #0F172A;
+      --course-active-text: #FFFFFF;
+    }
+
+    html.dark {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --surface-hover: #1E3A8A33;
+      --border: #1F2937;
+      --border-strong: #334155;
+      --text: #F1F5F9;
+      --text-body: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent: #3B82F6;
+      --accent-hover: #60A5FA;
+      --accent-soft: #1E3A8A55;
+      --accent-text: #93C5FD;
+      --green: #10B981;
+      --green-soft: #064E3B55;
+      --green-border: #10B981;
+      --green-text: #6EE7B7;
+      --red-soft: #7F1D1D55;
+      --red-border: #EF4444;
+      --red-text: #FCA5A5;
+      --trap-bg: #451A0355;
+      --trap-border: #B45309;
+      --trap-title: #FBBF24;
+      --trap-text: #FDE68A;
+      --code-bg: #1E293B;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --course-active-bg: #3B82F6;
+      --course-active-text: #FFFFFF;
+    }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 0;
-      background: #F5F7FA;
-      color: #1E293B;
+      background: var(--bg);
+      color: var(--text);
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
       line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .topbar {
-      background: #FFFFFF;
-      border-bottom: 1px solid #E2E8F0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       padding: 12px 18px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
     }
     .topbar-inner {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -38,32 +104,63 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .logo {
       font-size: 17px;
       font-weight: 800;
-      color: #0F172A;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+    }
+    .logo-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
     }
     .course-tabs {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
     }
     .course-tab {
       padding: 7px 13px;
       border-radius: 10px;
-      border: 1px solid #CBD5E1;
-      background: #F8FAFC;
-      color: #475569;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-muted);
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
-    .course-tab:hover { border-color: #2563EB; color: #2563EB; }
+    .course-tab:hover { border-color: var(--accent); color: var(--accent); }
     .course-tab.active {
-      background: #0F172A;
-      border-color: #0F172A;
-      color: #FFFFFF;
+      background: var(--course-active-bg);
+      border-color: var(--course-active-bg);
+      color: var(--course-active-text);
+    }
+    .course-mini {
+      font-size: 11.5px;
+      opacity: 0.85;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(128, 128, 128, 0.18);
     }
 
     .mode-switch {
@@ -72,10 +169,62 @@
       flex-wrap: wrap;
     }
 
+    .theme-btn {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      line-height: 1;
+      transition: all 0.15s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
     .container {
-      max-width: 820px;
-      margin: 22px auto 64px;
+      max-width: 840px;
+      margin: 22px auto 72px;
       padding: 0 16px;
+    }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-body);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+    .progress-pct {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+      min-width: 38px;
+      text-align: right;
     }
 
     .unit-pills {
@@ -87,68 +236,85 @@
     .pill {
       padding: 7px 12px;
       border-radius: 99px;
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #475569;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-body);
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .pill:hover { border-color: #2563EB; color: #2563EB; }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
     .pill.active {
-      background: #2563EB;
-      border-color: #2563EB;
+      background: var(--accent);
+      border-color: var(--accent);
       color: #FFFFFF;
     }
     .pill.done {
-      border-color: #10B981;
-      color: #059669;
-      background: #ECFDF5;
+      border-color: var(--green-border);
+      color: var(--green-text);
+      background: var(--green-soft);
     }
     .pill.active.done {
-      background: #059669;
-      border-color: #059669;
+      background: var(--green);
+      border-color: var(--green);
       color: #FFFFFF;
     }
 
+    .unit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
     .unit-title {
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 800;
       margin: 0 0 4px;
-      color: #0F172A;
+      color: var(--text);
+      letter-spacing: -0.015em;
     }
     .unit-sub {
-      color: #64748B;
-      margin: 0 0 20px;
+      color: var(--text-muted);
+      margin: 0;
       font-size: 15px;
     }
 
     .hap-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hap-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
     }
     .hap-card h3 {
       margin: 0 0 8px;
       font-size: 16.5px;
-      color: #1D4ED8;
+      color: var(--accent-text);
     }
-    .hap-card p { margin: 0; color: #334155; }
+    .hap-card p { margin: 0; color: var(--text-body); }
     .hap-card ul { margin: 8px 0 0; padding-left: 20px; }
-    .hap-card li { margin-bottom: 6px; color: #334155; }
+    .hap-card li { margin-bottom: 6px; color: var(--text-body); }
     code {
-      background: #F1F5F9;
-      padding: 1px 5px;
+      background: var(--code-bg);
+      color: var(--text);
+      padding: 1px 6px;
       border-radius: 5px;
       font-family: Consolas, monospace;
       font-size: 14px;
     }
 
     .trap-box {
-      background: #FFFBEB;
-      border: 1px solid #FDE68A;
+      background: var(--trap-bg);
+      border: 1px solid var(--trap-border);
       border-radius: 14px;
       padding: 16px 20px;
       margin: 18px 0 26px;
@@ -156,29 +322,38 @@
     .trap-box h3 {
       margin: 0 0 8px;
       font-size: 15.5px;
-      color: #B45309;
+      color: var(--trap-title);
     }
     .trap-box ul { margin: 0; padding-left: 20px; }
-    .trap-box li { margin-bottom: 5px; color: #78350F; }
+    .trap-box li { margin-bottom: 5px; color: var(--trap-text); }
 
+    .section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 26px 0 12px;
+      flex-wrap: wrap;
+    }
     .section-heading {
       font-size: 18.5px;
       font-weight: 700;
-      margin: 26px 0 12px;
-      color: #0F172A;
+      margin: 0;
+      color: var(--text);
     }
 
     .q-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
     }
     .q-text {
       font-weight: 700;
       margin: 0 0 12px;
-      color: #0F172A;
+      color: var(--text);
     }
     .opt-btn {
       display: block;
@@ -187,42 +362,46 @@
       padding: 10px 14px;
       margin-bottom: 7px;
       border-radius: 10px;
-      border: 1px solid #CBD5E1;
-      background: #F8FAFC;
-      color: #1E293B;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
       font-family: inherit;
       font-size: 15px;
       cursor: pointer;
+      transition: all 0.12s ease;
     }
-    .opt-btn:hover:not(:disabled) { border-color: #2563EB; background: #EFF6FF; }
-    .opt-btn.selected { background: #DBEAFE; border-color: #2563EB; font-weight: 600; }
-    .opt-btn.correct { background: #ECFDF5; border-color: #10B981; color: #065F46; font-weight: 700; }
-    .opt-btn.wrong { background: #FEF2F2; border-color: #EF4444; color: #991B1B; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-hover); }
+    .opt-btn.selected { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+    .opt-btn.correct { background: var(--green-soft); border-color: var(--green-border); color: var(--green-text); font-weight: 700; }
+    .opt-btn.wrong { background: var(--red-soft); border-color: var(--red-border); color: var(--red-text); }
     .explain {
       margin-top: 8px;
       padding: 10px 13px;
       border-radius: 10px;
-      background: #F1F5F9;
+      background: var(--code-bg);
       font-size: 14px;
-      color: #334155;
+      color: var(--text-body);
     }
 
     .btn {
       padding: 8px 15px;
       border-radius: 10px;
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #1E293B;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .btn:hover:not(:disabled) { background: #F1F5F9; }
+    .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--accent); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-primary { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
-    .btn-primary:hover:not(:disabled) { background: #1D4ED8; }
-    .btn-green { background: #059669; border-color: #059669; color: #FFFFFF; }
+    .btn-sm { padding: 5px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-green { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    .btn-green:hover:not(:disabled) { filter: brightness(1.08); }
 
     .footer-nav {
       display: flex;
@@ -233,55 +412,271 @@
       flex-wrap: wrap;
     }
 
+    .exam-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .exam-stat { font-size: 14px; font-weight: 600; color: var(--text-body); }
+
     .score-banner {
-      background: #FFFFFF;
-      border: 2px solid #2563EB;
+      background: var(--surface);
+      border: 2px solid var(--accent);
       border-radius: 14px;
       padding: 20px;
       margin-bottom: 20px;
       text-align: center;
+      box-shadow: var(--shadow-md);
     }
     .score-big {
       font-size: 34px;
       font-weight: 800;
-      color: #2563EB;
+      color: var(--accent);
       margin: 4px 0;
     }
     .pdf-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
     .pdf-search {
-      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #CBD5E1;
-      font-family: inherit; font-size: 15px; margin-bottom: 14px; background: #FFFFFF;
+      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-strong);
+      font-family: inherit; font-size: 15px; margin-bottom: 14px;
+      background: var(--surface); color: var(--text);
     }
     .pdf-card {
-      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       padding: 14px 16px; margin-bottom: 10px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
     }
     .pdf-info { flex: 1; min-width: 200px; }
-    .pdf-title { font-weight: 700; color: #0F172A; font-size: 15px; margin-bottom: 3px; }
-    .pdf-meta { font-size: 13px; color: #64748B; display: flex; gap: 8px; align-items: center; }
+    .pdf-title { font-weight: 700; color: var(--text); font-size: 15px; margin-bottom: 3px; }
+    .pdf-meta { font-size: 13px; color: var(--text-muted); display: flex; gap: 8px; align-items: center; }
     .pdf-badge {
       font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
-      background: #EFF6FF; color: #1D4ED8;
+      background: var(--accent-soft); color: var(--accent-text);
     }
-    .pdf-badge.ekitap { background: #ECFDF5; color: #059669; }
-    .pdf-badge.deneme { background: #FFFBEB; color: #B45309; }
+    .pdf-badge.ekitap { background: var(--green-soft); color: var(--green-text); }
+    .pdf-badge.deneme { background: var(--trap-bg); color: var(--trap-title); }
     .pdf-actions { display: flex; gap: 8px; flex-shrink: 0; }
     .btn-link { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+
+    .top-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+    }
+    .top-fab.show { display: flex; }
+
+    /* Floating Tools (Draw & Calculator) */
+    .fab-dock {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      display: flex;
+      gap: 8px;
+      z-index: 50;
+    }
+    .fab-pill {
+      padding: 9px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .fab-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .fab-pill.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+    .draw-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 40;
+      pointer-events: none;
+      display: none;
+      touch-action: none;
+    }
+    .draw-canvas.open { display: block; }
+    .draw-canvas.active { pointer-events: auto; cursor: crosshair; }
+
+    .draw-toolbar {
+      position: fixed;
+      bottom: 70px;
+      left: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      z-index: 50;
+      max-width: calc(100vw - 40px);
+    }
+    .draw-toolbar.show { display: flex; }
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    .color-dot.active { border-color: var(--text); transform: scale(1.12); }
+
+    .calc-box {
+      position: fixed;
+      bottom: 70px;
+      left: 20px;
+      width: 256px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-md);
+      z-index: 50;
+      display: none;
+    }
+    .calc-box.show { display: block; }
+    .calc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .calc-disp {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: Consolas, monospace;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: right;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .calc-btn {
+      padding: 10px 0;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .calc-btn:hover { border-color: var(--accent); }
+    .calc-btn.op { background: var(--accent-soft); color: var(--accent-text); }
+    .calc-btn.eq { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-row">
-        <div class="logo">AUZEF Final — Kolay Çalışma</div>
-        <div class="mode-switch" id="modeSwitch"></div>
+        <div class="logo">AUZEF Final <span class="logo-badge">Kolay Çalışma</span></div>
+        <div class="topbar-right">
+          <div class="mode-switch" id="modeSwitch"></div>
+          <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Tema Değiştir">🌙</button>
+        </div>
       </div>
       <div class="course-tabs" id="courseTabs"></div>
     </div>
   </header>
 
   <main class="container" id="app"></main>
+  <button class="top-fab" id="topFab" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Yukarı Çık">↑</button>
+
+  <canvas class="draw-canvas" id="drawCanvas"></canvas>
+
+  <div class="draw-toolbar" id="drawToolbar">
+    <button class="color-dot active" style="background:#2563EB" onclick="setDrawColor('#2563EB', this)" title="Mavi"></button>
+    <button class="color-dot" style="background:#EF4444" onclick="setDrawColor('#EF4444', this)" title="Kırmızı"></button>
+    <button class="color-dot" style="background:#10B981" onclick="setDrawColor('#10B981', this)" title="Yeşil"></button>
+    <button class="color-dot" style="background:#F59E0B" onclick="setDrawColor('#F59E0B', this)" title="Turuncu"></button>
+    <button class="btn btn-sm" id="eraserBtn" onclick="toggleEraser()">Silgi</button>
+    <button class="btn btn-sm" onclick="undoDraw()">Geri Al</button>
+    <button class="btn btn-sm" onclick="clearDraw()">Temizle</button>
+    <button class="btn btn-sm" id="drawPauseBtn" onclick="toggleDrawPause()">Sayfayı Kaydır</button>
+  </div>
+
+  <div class="calc-box" id="calcBox">
+    <div class="calc-head">
+      <span>Hızlı Hesap Makinesi</span>
+      <button class="btn btn-sm" onclick="toggleCalc()">✕</button>
+    </div>
+    <div class="calc-disp" id="calcDisp">0</div>
+    <div class="calc-grid">
+      <button class="calc-btn op" onclick="calcFn('C')">C</button>
+      <button class="calc-btn op" onclick="calcFn('sqrt')">√</button>
+      <button class="calc-btn op" onclick="calcFn('sq')">x²</button>
+      <button class="calc-btn op" onclick="calcKey('/')">÷</button>
+      <button class="calc-btn" onclick="calcKey('7')">7</button>
+      <button class="calc-btn" onclick="calcKey('8')">8</button>
+      <button class="calc-btn" onclick="calcKey('9')">9</button>
+      <button class="calc-btn op" onclick="calcKey('*')">×</button>
+      <button class="calc-btn" onclick="calcKey('4')">4</button>
+      <button class="calc-btn" onclick="calcKey('5')">5</button>
+      <button class="calc-btn" onclick="calcKey('6')">6</button>
+      <button class="calc-btn op" onclick="calcKey('-')">−</button>
+      <button class="calc-btn" onclick="calcKey('1')">1</button>
+      <button class="calc-btn" onclick="calcKey('2')">2</button>
+      <button class="calc-btn" onclick="calcKey('3')">3</button>
+      <button class="calc-btn op" onclick="calcKey('+')">+</button>
+      <button class="calc-btn" onclick="calcKey('0')">0</button>
+      <button class="calc-btn" onclick="calcKey('.')">.</button>
+      <button class="calc-btn op" onclick="calcFn('back')">⌫</button>
+      <button class="calc-btn eq" onclick="calcFn('=')">=</button>
+    </div>
+  </div>
+
+  <div class="fab-dock">
+    <button class="fab-pill" id="drawToggleBtn" onclick="toggleDraw()">✏️ Ekrana Çiz</button>
+    <button class="fab-pill" id="calcToggleBtn" onclick="toggleCalc()">🧮 Hesapla</button>
+  </div>
 
   <script>
     const COURSES = {
@@ -2103,19 +2498,56 @@
       }
     }
     let courseKey = "bilgi";
-    let mode = "study"; // study | official | exam
+    let mode = "study"; // study | official | exam | pdfs
     let unitId = 1;
     let doneMap = JSON.parse(localStorage.getItem("auzef_4ders_done") || "{}");
     let unitAnswers = {};
     let examItems = [];
     let examAnswers = {};
     let examFinished = false;
+    let examFilter = "all"; // all | wrong
+    let examSeconds = 0;
+    let examTimerId = null;
+
+    // Theme init
+    let isDark = localStorage.getItem("auzef_theme") === "dark";
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", isDark);
+      const btn = document.getElementById("themeToggle");
+      if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+    }
+    function toggleTheme() {
+      isDark = !isDark;
+      localStorage.setItem("auzef_theme", isDark ? "dark" : "light");
+      applyTheme();
+    }
+    applyTheme();
 
     function isDone(cKey, uId) { return (doneMap[cKey] || []).includes(uId); }
     function markDone(cKey, uId) {
       if (!doneMap[cKey]) doneMap[cKey] = [];
       if (!doneMap[cKey].includes(uId)) doneMap[cKey].push(uId);
       localStorage.setItem("auzef_4ders_done", JSON.stringify(doneMap));
+    }
+    function toggleDone(cKey, uId) {
+      if (!doneMap[cKey]) doneMap[cKey] = [];
+      const idx = doneMap[cKey].indexOf(uId);
+      if (idx >= 0) doneMap[cKey].splice(idx, 1);
+      else doneMap[cKey].push(uId);
+      localStorage.setItem("auzef_4ders_done", JSON.stringify(doneMap));
+      render();
+    }
+
+    function stopExamTimer() {
+      if (examTimerId) {
+        clearInterval(examTimerId);
+        examTimerId = null;
+      }
+    }
+    function fmtTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
     }
 
     function startExam(official = false) {
@@ -2130,19 +2562,36 @@
       }
       examAnswers = {};
       examFinished = false;
+      examFilter = "all";
+      examSeconds = 0;
+      stopExamTimer();
+      examTimerId = setInterval(() => {
+        if (!examFinished && (mode === "exam" || mode === "official")) {
+          examSeconds++;
+          const el = document.getElementById("examTimerEl");
+          if (el) el.textContent = fmtTime(examSeconds);
+        }
+      }, 1000);
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderTopbar() {
       const c = COURSES[courseKey];
-      document.getElementById("courseTabs").innerHTML = Object.entries(COURSES).map(([k, val]) => `
-        <button class="course-tab ${k === courseKey ? "active" : ""}" onclick="switchCourse('${k}')">${val.name}</button>
-      `).join("");
+      document.getElementById("courseTabs").innerHTML = Object.entries(COURSES).map(([k, val]) => {
+        const doneCount = (doneMap[k] || []).length;
+        const totalU = val.units.length;
+        return `
+          <button class="course-tab ${k === courseKey ? "active" : ""}" onclick="switchCourse('${k}')">
+            <span>${val.name.replace(/\s*\(\d+\s*Ünite\)/, "")}</span>
+            <span class="course-mini">${doneCount}/${totalU}</span>
+          </button>
+        `;
+      }).join("");
 
       document.getElementById("modeSwitch").innerHTML = `
-        <button class="btn ${mode === "study" ? "btn-primary" : ""}" onclick="mode='study'; render();">Ünite Çalış</button>
-        <button class="btn ${mode === "pdfs" ? "btn-primary" : ""}" onclick="mode='pdfs'; render();">PDF Kütüphanesi</button>
+        <button class="btn ${mode === "study" ? "btn-primary" : ""}" onclick="stopExamTimer(); mode='study'; render();">Ünite Çalış</button>
+        <button class="btn ${mode === "pdfs" ? "btn-primary" : ""}" onclick="stopExamTimer(); mode='pdfs'; render();">PDF Kütüphanesi</button>
         ${c.hasOfficial ? `<button class="btn ${mode === "official" ? "btn-primary" : ""}" onclick="startExam(true)">Örnek Final (20)</button>` : ""}
         <button class="btn ${mode === "exam" ? "btn-primary" : ""}" onclick="startExam(false)">20 Soruluk Deneme</button>
       `;
@@ -2160,6 +2609,7 @@
       if (mode === "exam" || mode === "official") {
         const letters = ["A", "B", "C", "D", "E"];
         let correct = 0, wrong = 0, blank = 0;
+        const answeredCount = Object.keys(examAnswers).length;
         if (examFinished) {
           examItems.forEach((item, idx) => {
             const a = examAnswers[idx];
@@ -2169,18 +2619,34 @@
           });
         }
         const score = correct * 5 - wrong * 1.25;
+        const visibleItems = examItems
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item, idx }) => {
+            if (!examFinished || examFilter === "all") return true;
+            const a = examAnswers[idx];
+            return a === undefined || a !== item.ans;
+          });
+
         app.innerHTML = `
           <h1 class="unit-title">${c.name} — ${mode === "official" ? "Örnek Final (PDF)" : "20 Soruluk Deneme"}</h1>
           <p class="unit-sub">Doğru: +5 puan | Yanlış: -1,25 puan | Emin değilsen şıkka tekrar basıp boş bırakabilirsin.</p>
+          <div class="exam-bar">
+            <div class="exam-stat">İşaretlenen: <strong>${answeredCount} / ${examItems.length}</strong></div>
+            <div class="exam-stat">Süre: <strong id="examTimerEl">${fmtTime(examSeconds)}</strong></div>
+          </div>
           ${examFinished ? `
             <div class="score-banner">
               <div>Toplam Puanın</div>
               <div class="score-big">${score.toFixed(2)} / 100</div>
-              <div>Doğru: <strong>${correct}</strong> • Yanlış: <strong>${wrong}</strong> • Boş: <strong>${blank}</strong></div>
-              <div style="margin-top:12px;"><button class="btn btn-primary" onclick="startExam(${mode === "official"})">Tekrar Çöz</button></div>
+              <div>Doğru: <strong>${correct}</strong> • Yanlış: <strong>${wrong}</strong> • Boş: <strong>${blank}</strong> • Süre: <strong>${fmtTime(examSeconds)}</strong></div>
+              <div style="margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="startExam(${mode === "official"})">Tekrar Çöz</button>
+                <button class="btn ${examFilter === "all" ? "btn-primary" : ""}" onclick="examFilter='all'; render();">Tüm Sorular (${examItems.length})</button>
+                <button class="btn ${examFilter === "wrong" ? "btn-primary" : ""}" onclick="examFilter='wrong'; render();">Sadece Yanlış & Boşlar (${wrong + blank})</button>
+              </div>
             </div>
           ` : ""}
-          ${examItems.map((item, idx) => {
+          ${visibleItems.length === 0 ? `<div class="hap-card"><p>Harika! Yanlış veya boş bıraktığın soru yok.</p></div>` : visibleItems.map(({ item, idx }) => {
             const picked = examAnswers[idx];
             return `
               <div class="q-card">
@@ -2205,9 +2671,18 @@
 
       const u = c.units.find(x => x.id === unitId) || c.units[0];
       const maxU = c.units.length;
+      const doneCount = (doneMap[courseKey] || []).length;
+      const pct = Math.round((doneCount / maxU) * 100);
       const letters = ["A", "B", "C", "D"];
+      const hasAnyUnitAns = u.questions.some((_, qIdx) => unitAnswers[`${courseKey}-${u.id}-${qIdx}`] !== undefined);
 
       app.innerHTML = `
+        <div class="progress-wrap">
+          <div class="progress-label">Ders İlerlemesi: ${doneCount} / ${maxU} Ünite</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="progress-pct">%${pct}</div>
+        </div>
+
         <div class="unit-pills">
           ${c.units.map(x => `
             <button class="pill ${x.id === u.id ? "active" : ""} ${isDone(courseKey, x.id) ? "done" : ""}" onclick="goUnit(${x.id})">
@@ -2216,8 +2691,15 @@
           `).join("")}
         </div>
 
-        <h1 class="unit-title">${u.title}</h1>
-        <p class="unit-sub">${u.sub}</p>
+        <div class="unit-header">
+          <div>
+            <h1 class="unit-title">${u.title}</h1>
+            <p class="unit-sub">${u.sub}</p>
+          </div>
+          <button class="btn btn-sm ${isDone(courseKey, u.id) ? "btn-green" : ""}" onclick="toggleDone('${courseKey}', ${u.id})">
+            ${isDone(courseKey, u.id) ? "Tamamlandı ✓" : "Tamamlandı İşaretle"}
+          </button>
+        </div>
 
         ${u.cards.map(card => `
           <div class="hap-card">
@@ -2232,7 +2714,10 @@
           <ul>${u.traps.map(t => `<li>${t}</li>`).join("")}</ul>
         </div>
 
-        <h2 class="section-heading">Hemen Kendini Test Et (3 Soru)</h2>
+        <div class="section-row">
+          <h2 class="section-heading">Hemen Kendini Test Et (${u.questions.length} Soru)</h2>
+          ${hasAnyUnitAns ? `<button class="btn btn-sm" onclick="resetUnitQ(${u.id}, ${u.questions.length})">Soruları Sıfırla</button>` : ""}
+        </div>
         ${u.questions.map((q, qIdx) => {
           const key = `${courseKey}-${u.id}-${qIdx}`;
           const picked = unitAnswers[key];
@@ -2263,6 +2748,7 @@
     }
 
     function switchCourse(k) {
+      stopExamTimer();
       courseKey = k;
       unitId = 1;
       mode = "study";
@@ -2270,12 +2756,17 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function goUnit(id) {
+      stopExamTimer();
       unitId = id;
       mode = "study";
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function answerUnitQ(key, oIdx) { unitAnswers[key] = oIdx; render(); }
+    function resetUnitQ(uId, count) {
+      for (let i = 0; i < count; i++) delete unitAnswers[`${courseKey}-${uId}-${i}`];
+      render();
+    }
     function completeAndNext(id, maxU) {
       markDone(courseKey, id);
       if (id < maxU) goUnit(id + 1);
@@ -2288,8 +2779,168 @@
     }
     function finishExam() {
       examFinished = true;
+      stopExamTimer();
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Keyboard navigation in study mode + Back-to-top visibility
+    document.addEventListener("keydown", e => {
+      if (mode !== "study") return;
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      const maxU = COURSES[courseKey].units.length;
+      if (e.key === "ArrowLeft" && unitId > 1) goUnit(unitId - 1);
+      if (e.key === "ArrowRight" && unitId < maxU) goUnit(unitId + 1);
+    });
+    window.addEventListener("scroll", () => {
+      const fab = document.getElementById("topFab");
+      if (fab) fab.classList.toggle("show", window.scrollY > 360);
+    });
+
+    // Screen Drawing Canvas
+    const drawCanvas = document.getElementById("drawCanvas");
+    const drawCtx = drawCanvas.getContext("2d");
+    let drawOpen = false;
+    let drawActive = false;
+    let drawingNow = false;
+    let drawColor = "#2563EB";
+    let eraserOn = false;
+    let drawHistory = [];
+
+    function resizeDrawCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const snapshot = drawHistory.length ? drawCanvas.toDataURL() : null;
+      drawCanvas.width = Math.floor(window.innerWidth * dpr);
+      drawCanvas.height = Math.floor(window.innerHeight * dpr);
+      drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCtx.lineCap = "round";
+      drawCtx.lineJoin = "round";
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => drawCtx.drawImage(img, 0, 0, window.innerWidth, window.innerHeight);
+        img.src = snapshot;
+      }
+    }
+    window.addEventListener("resize", () => { if (drawOpen) resizeDrawCanvas(); });
+
+    function updateDrawUI() {
+      drawCanvas.classList.toggle("open", drawOpen);
+      drawCanvas.classList.toggle("active", drawOpen && drawActive);
+      document.getElementById("drawToolbar").classList.toggle("show", drawOpen);
+      document.getElementById("drawToggleBtn").classList.toggle("active", drawOpen);
+      document.getElementById("drawToggleBtn").textContent = drawOpen ? "✏️ Çizimi Kapat" : "✏️ Ekrana Çiz";
+      document.getElementById("eraserBtn").classList.toggle("btn-primary", eraserOn);
+      const pauseBtn = document.getElementById("drawPauseBtn");
+      pauseBtn.textContent = drawActive ? "Sayfayı Kaydır" : "Çizime Dön";
+      pauseBtn.classList.toggle("btn-primary", !drawActive);
+    }
+
+    function toggleDraw() {
+      drawOpen = !drawOpen;
+      drawActive = drawOpen;
+      if (drawOpen) {
+        if (calcOpen) toggleCalc();
+        resizeDrawCanvas();
+      }
+      updateDrawUI();
+    }
+    function toggleDrawPause() {
+      drawActive = !drawActive;
+      updateDrawUI();
+    }
+    function setDrawColor(col, btn) {
+      drawColor = col;
+      eraserOn = false;
+      drawActive = true;
+      document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      updateDrawUI();
+    }
+    function toggleEraser() {
+      eraserOn = !eraserOn;
+      drawActive = true;
+      updateDrawUI();
+    }
+    function saveDrawSnapshot() {
+      if (drawHistory.length > 25) drawHistory.shift();
+      drawHistory.push(drawCanvas.toDataURL());
+    }
+    function undoDraw() {
+      if (!drawHistory.length) return;
+      const prev = drawHistory.pop();
+      drawCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (prev) {
+        const img = new Image();
+        img.onload = () => drawCtx.drawImage(img, 0, 0, window.innerWidth, window.innerHeight);
+        img.src = prev;
+      }
+    }
+    function clearDraw() {
+      saveDrawSnapshot();
+      drawCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+
+    drawCanvas.addEventListener("pointerdown", e => {
+      if (!drawOpen || !drawActive) return;
+      saveDrawSnapshot();
+      drawingNow = true;
+      drawCanvas.setPointerCapture(e.pointerId);
+      drawCtx.beginPath();
+      drawCtx.moveTo(e.clientX, e.clientY);
+      drawCtx.globalCompositeOperation = eraserOn ? "destination-out" : "source-over";
+      drawCtx.strokeStyle = drawColor;
+      drawCtx.lineWidth = eraserOn ? 18 : 3;
+    });
+    drawCanvas.addEventListener("pointermove", e => {
+      if (!drawingNow) return;
+      drawCtx.lineTo(e.clientX, e.clientY);
+      drawCtx.stroke();
+    });
+    drawCanvas.addEventListener("pointerup", () => { drawingNow = false; });
+    drawCanvas.addEventListener("pointercancel", () => { drawingNow = false; });
+
+    // Mini Calculator
+    let calcOpen = false;
+    let calcExpr = "";
+    function toggleCalc() {
+      calcOpen = !calcOpen;
+      if (calcOpen && drawOpen) {
+        drawOpen = false;
+        drawActive = false;
+        updateDrawUI();
+      }
+      document.getElementById("calcBox").classList.toggle("show", calcOpen);
+      document.getElementById("calcToggleBtn").classList.toggle("active", calcOpen);
+    }
+    function updateCalcDisp(val) {
+      document.getElementById("calcDisp").textContent = val || "0";
+    }
+    function evalCalc(expr) {
+      if (!/^[0-9+\-*/.() ]+$/.test(expr)) return "Hata";
+      const res = Function('"use strict"; return (' + expr + ')')();
+      if (typeof res !== "number" || !isFinite(res)) return "Hata";
+      return String(Math.round(res * 1e8) / 1e8);
+    }
+    function calcKey(k) {
+      if (calcExpr === "Hata") calcExpr = "";
+      calcExpr += k;
+      updateCalcDisp(calcExpr);
+    }
+    function calcFn(fn) {
+      if (fn === "C") { calcExpr = ""; updateCalcDisp("0"); return; }
+      if (fn === "back") { calcExpr = calcExpr.slice(0, -1); updateCalcDisp(calcExpr); return; }
+      if (fn === "=") {
+        if (!calcExpr) return;
+        calcExpr = evalCalc(calcExpr);
+        updateCalcDisp(calcExpr);
+        return;
+      }
+      const cur = calcExpr ? Number(evalCalc(calcExpr)) : 0;
+      if (isNaN(cur)) { calcExpr = "Hata"; updateCalcDisp(calcExpr); return; }
+      if (fn === "sqrt") calcExpr = cur < 0 ? "Hata" : String(Math.round(Math.sqrt(cur) * 1e8) / 1e8);
+      if (fn === "sq") calcExpr = String(Math.round(cur * cur * 1e8) / 1e8);
+      updateCalcDisp(calcExpr);
     }
 
     render();
