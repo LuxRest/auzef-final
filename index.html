@@ -1351,226 +1351,503 @@
         hasOfficial: false,
         units: [
           {
-            id: 1, title: "Ünite 1: Temel Kavramlar", sub: "Tipik vs Kollektif olay, Parametre vs İstatistik, Hatalar",
+            id: 1,
+            title: "Ünite 1: İstatistiğin Tanımı ve Temel Kavramlar",
+            sub: "Tipik vs Kollektif olay, Parametre vs İstatistik, Hata türleri",
             cards: [
-              { h: "1. Temel Ayrımlar", list: [
-                "<strong>Tipik Olay:</strong> Aynı koşulda hep aynı sonuç (tek gözlem yeter). <strong>Kollektif Olay:</strong> Farklı sonuçlar üretir (istatistiğin konusu).",
-                "<strong>Rölöve:</strong> Veriyi ilk kez bizzat toplama (birincil veri). Hazır veri (TÜİK/TCMB) = ikincil veri.",
-                "<strong>Parametre:</strong> Anakütlenin kesin değeri | <strong>İstatistik:</strong> Örneklemin değeri.",
-                "<strong>Hatalar:</strong> <strong>Tesadüfi hata</strong> (+ / -) birim sayısı arttıkça azalır; <strong>Sistematik hata</strong> hep tek yöndedir, örneklem büyütülse de azalmaz!"
-              ]}
+              {
+                h: "1. Mantığı Ne? (Düz Türkçe Anlatım)",
+                list: [
+                  "<strong>Tipik Olay vs. Kollektif Olay:</strong> Suyu 100°C'de ısıtınca her seferinde kaynar; buna <strong>tipik olay</strong> denir, 1 kere denemek yeter. Ama 100 öğrencinin sınav notu kişiden kişiye değişir; buna <strong>kollektif olay</strong> denir ve istatistik tam olarak bununla ilgilenir.",
+                  "<strong>Betimsel vs. Çıkarımsal İstatistik:</strong> Veriyi toplayıp tablo/grafik ve ortalama haline getiriyorsan <strong>Betimsel (Tanımlayıcı)</strong>; küçük bir gruptan (örneklem) hareketle tüm ülke (anakütle) hakkında tahmin yürütüyorsan <strong>Çıkarımsal (Tümevarım)</strong> istatistiktir.",
+                  "<strong>Birincil (Rölöve) vs. İkincil Veri:</strong> Anketi kendin yapıp veriyi ilk kez topluyorsan <strong>birincil veri (rölöve)</strong>; TÜİK veya Merkez Bankası'nın hazır tablosunu alıp kullanıyorsan <strong>ikincil veri</strong>dir."
+                ]
+              },
+              {
+                h: "2. Parametre vs. İstatistik & Hata Türleri",
+                list: [
+                  "<strong>Parametre:</strong> Tüm anakütleyi (ör. Türkiye'deki tüm üniversite öğrencilerini) ölçüp bulduğun tek ve kesin sayıdır.",
+                  "<strong>İstatistik:</strong> İçinden seçtiğin örneklemi (ör. 500 öğrenciyi) ölçüp bulduğun sayıdır; başka 500 kişi seçersen değişir.",
+                  "<strong>Tesadüfi Hata:</strong> Rastgele (+ / -) yönde olur. Kişi sayısını (örneklemi) artırdıkça artılarla eksiler birbirini götürür, hata <strong>azalır</strong>.",
+                  "<strong>Sistematik Hata:</strong> Hep aynı yönde yapılır (ör. herkes gelirini bilerek %20 düşük söylerse). İstersen 1 milyon kişiye sor, örneklem büyütmekle <strong>azalmaz!</strong>"
+                ]
+              }
             ],
-            traps: ["Örneklem büyüdükçe <strong>sistematik hata azalmaz</strong>, sadece tesadüfi hata azalır!"],
+            traps: [
+              "Örneklem büyüdükçe her hata azalmaz; sadece <strong>tesadüfi hata</strong> azalır, <strong>sistematik hata</strong> azalmaz!",
+              "TÜİK'in veriyi toplaması TÜİK için birincil, senin TÜİK'ten hazır alman senin için <strong>ikincil veri</strong>dir."
+            ],
             questions: [
-              { q: "Aynı koşullar altında her zaman aynı sonucu veren olaylara ne denir?", opts: ["Kollektif olay", "Tipik olay", "Tesadüfi olay", "Birincil olay"], ans: 1, exp: "Tipik olaylarda tek gözlem yeterlidir." },
-              { q: "Anakütleyi karakterize eden tek ve kesin değere ne denir?", opts: ["İstatistik", "Rölöve", "Parametre", "Örneklem"], ans: 2, exp: "Anakütle → Parametre; Örneklem → İstatistik." },
-              { q: "Birim sayısı artırılarak azaltılamayan hata türü hangisidir?", opts: ["Tesadüfi hata", "Sistematik hata", "İkincil hata", "Kodlama hatası"], ans: 1, exp: "Sistematik hata tek yönlüdür, büyütmekle azalmaz." }
+              { q: "Bir fabrikanın ürettiği 50.000 ampulün tamamının ortalama ömrünü ölçüp tek bir kesin değer bulursak bu değer ne olur?", opts: ["İstatistik", "Parametre", "Rölöve", "Tesadüfi hata"], ans: 1, exp: "Tüm anakütleyi (50.000 ampulün tamamını) ölçtüğümüz için bulunan kesin değer Parametredir." },
+              { q: "Bir anket çalışmasında katılımcıların tamamı yaşını olduğundan 3 yıl küçük söylüyorsa bu hangi hata türüdür?", opts: ["Tesadüfi hata", "Sistematik hata", "Örnekleme hatası", "Tipik hata"], ans: 1, exp: "Hata hep aynı yönde (küçük gösterme yönünde) olduğu için sistematik hatadır." },
+              { q: "Sistematik hatayı azaltmak için aşağıdakilerden hangisi işe YARAMAZ?", opts: ["Anket sorularını düzeltmek", "Ölçüm aracını kalibre etmek", "Örneklemdeki kişi sayısını 10 kat artırmak", "Görüşmecileri eğitmek"], ans: 2, exp: "Örneklem sayısını artırmak yalnızca tesadüfi hataları azaltır; sistematik hataları azaltmaz." },
+              { q: "Aynı basınç ve sıcaklıkta demirin erime noktasını ölçmek istatistik açısından nasıl bir olaydır?", opts: ["Kollektif olay", "Tipik olay", "Tesadüfi değişken", "İkincil olay"], ans: 1, exp: "Aynı koşulda her zaman aynı sonucu veren fiziksel olaylar tipik olaydır." },
+              { q: "Bir araştırmacının Merkez Bankası (TCMB) internet sitesinden enflasyon verilerini indirip kullanması hangi veri türüdür?", opts: ["Birincil veri", "Rölöve verisi", "İkincil veri", "Tam sayım"], ans: 2, exp: "Başka bir kurum tarafından daha önce derlenmiş veriyi kullanmak ikincil veridir." },
+              { q: "1000 seçmene sorarak Türkiye genelindeki oy oranını tahmin etmeye çalışan çalışma istatistiğin hangi işlevidir?", opts: ["Betimsel istatistik", "Çıkarımsal (Tümevarım) istatistik", "Tam sayım", "Tasnif"], ans: 1, exp: "Örneklem üzerinden anakütle hakkında tahmin yapmak çıkarımsal istatistiktir." }
             ]
           },
           {
-            id: 2, title: "Ünite 2: Birim, Vasıf & Ölçüm Düzeyi", sub: "Ani/maddi olmayan birim ve 4 ölçüm ölçeği",
+            id: 2,
+            title: "Ünite 2: Birim, Vasıf, Şık ve Ölçüm Düzeyleri",
+            sub: "4 ölçüm ölçeği (Nominal, Ordinal, Aralık, Oran) ve birim türleri",
             cards: [
-              { h: "1. Birim & Ölçüm Düzeyleri", list: [
-                "<strong>Ani & Maddi Olmayan Birim:</strong> Boşanma, evlilik, trafik kazası.",
-                "<strong>Sınıflama (Nominal):</strong> Etiket (kan grubu, forma no). <strong>Sıralama (Ordinal):</strong> Sıra (kötü-orta-iyi).",
-                "<strong>Aralık (Interval):</strong> Fark eşit ama <strong>mutlak sıfır yok</strong> (0°C — oranlama yapılmaz!).",
-                "<strong>Oran (Ratio):</strong> Mutlak sıfır var (kilo, boy, çocuk sayısı)."
-              ]}
+              {
+                h: "1. Birim, Vasıf ve Şık Ne Demek?",
+                list: [
+                  "<strong>Birim:</strong> İncelediğimiz her bir tekil şey (bir öğrenci, bir ev, bir trafik kazası). Fiziksel elle tutuluyorsa <strong>maddi</strong> (insan), değilse <strong>maddi olmayan</strong> (boşanma, evlilik). Kısa süreli anlık olaysa <strong>ani birim</strong> (kaza, doğum).",
+                  "<strong>Vasıf (Değişken):</strong> Birimin özelliği (örn. <em>Saç rengi</em> veya <em>Boy</em>).",
+                  "<strong>Şık:</strong> O özelliğin aldığı değer (örn. <em>Siyah/Sarı</em> veya <em>175 cm</em>). Ara değer (küsurat) alabiliyorsa <strong>sürekli</strong> (boy, kilo), alamıyorsa <strong>kesikli</strong> (çocuk sayısı, kat sayısı; bu derste <em>yaş</em> da kesikli sayılır)."
+                ]
+              },
+              {
+                h: "2. 4 Ölçüm Düzeyi (Zayıftan Güçlüye Merdiven)",
+                list: [
+                  "<strong>1) Sınıflama (Nominal):</strong> Sadece etiket/isim. Sıralama bile yok (Kan grubu A/B, Otobüs hattı 34A, Oda no 205).",
+                  "<strong>2) Sıralama (Ordinal):</strong> Büyüklük/sıra var ama fark ölçülmez (Kötü < Orta < İyi; 1.lik, 2.lik, 3.lük).",
+                  "<strong>3) Aralık (Interval):</strong> Farklar eşit, toplama/çıkarma yapılır AMA <strong>gerçek sıfır YOK</strong>! Örn: 0°C sıcaklık yok demek değildir; bu yüzden '20°C, 10°C'nin 2 katıdır' <strong>DENEMEZ!</strong>",
+                  "<strong>4) Oran (Ratio):</strong> Gerçek yokluğu gösteren <strong>sıfır VAR</strong>! (0 TL = hiç para yok, 0 kg = ağırlık yok). Çarpma/bölme/kat ilişkisi kurulur: '4 çocuk, 2 çocuğun 2 katıdır'."
+                ]
+              }
             ],
-            traps: ["'20 °C, 5 °C'nin 4 katı sıcaktır' <strong>YANLIŞTIR!</strong> (Aralık ölçeğinde oranlama yapılmaz).", "Bu derste <strong>Yaş</strong> kesikli vasıf örneği verilir."],
+            traps: [
+              "Oda numarası (204) veya forma numarası (10) rakamla yazılsa da sayısal büyüklük değildir → <strong>Sınıflama (Nominal)</strong>!",
+              "Sıcaklıkta (°C) sıfır keyfi olduğu için <strong>oranlama yapılmaz</strong> ('30°C, 15°C'nin 2 katı sıcaktır' YANLIŞTIR)."
+            ],
             questions: [
-              { q: "Hangisi hem ani hem de maddi olmayan birime örnektir?", opts: ["İnsan", "Bina", "Boşanma olayı", "Taşıt"], ans: 2, exp: "Boşanma fiziksel değildir ve ani olaydır." },
-              { q: "Farkların eşit olduğu ama mutlak sıfırın bulunmadığı ölçüm düzeyi?", opts: ["Sınıflama", "Sıralama", "Aralık", "Oran"], ans: 2, exp: "Aralık (Interval) ölçeği." },
-              { q: "Hangisi nitel bir vasfa örnek DEĞİLDİR?", opts: ["Medeni durum", "Doğum yeri", "Yaş", "Meslek"], ans: 2, exp: "Yaş sayısaldır (nicel)." }
+              { q: "Bir hastanede odalara verilen 101, 102, 103 numaraları hangi ölçüm düzeyindedir?", opts: ["Oran", "Aralık", "Sıralama", "Sınıflama (Nominal)"], ans: 3, exp: "Oda numaraları sadece ayırt edici etiket olduğu için sınıflama (nominal) düzeyindedir." },
+              { q: "'Bugün hava 24°C, dün 12°C idi; yani bugün dünden iki kat daha sıcak' ifadesi neden yanlıştır?", opts: ["Sıcaklık nominal ölçektedir", "Santigratta mutlak sıfır olmadığı için oranlama yapılamaz", "Sıcaklık kesikli değişkendir", "Örneklem küçüktür"], ans: 1, exp: "Santigrat aralık ölçeğidir; gerçek sıfır olmadığı için kat/oran karşılaştırması yapılamaz." },
+              { q: "Aşağıdaki değişkenlerden hangisi Oran (Ratio) düzeyinde ölçülmüştür?", opts: ["Müşteri memnuniyeti (Kötü-Orta-İyi)", "Doğum yılı", "Aylık elektrik faturası (TL)", "Plaka kodu"], ans: 2, exp: "0 TL gerçekten hiç fatura olmaması (mutlak sıfır) demektir; bu yüzden Oran ölçeğidir." },
+              { q: "Bir basketbol maçında faul sayısı (0, 1, 2, 3...) nasıl bir vasıftır?", opts: ["Nitel ve sıralı", "Nicel ve sürekli", "Nicel ve kesikli (süreksiz)", "Maddi olmayan"], ans: 2, exp: "Sayısaldır (nicel) ve 1,5 faul gibi ara değer alamadığı için kesiklidir." },
+              { q: "Bir üniversitede öğrencilerin başarı notları 'Zayıf - Orta - İyi - Pekiyi' şeklinde tutuluyorsa hangi ölçüm düzeyi kullanılmıştır?", opts: ["Sınıflama", "Sıralama (Ordinal)", "Aralık", "Oran"], ans: 1, exp: "Kategoriler arasında büyük-küçük sırası var ama aralıklar eşit değil → Sıralama." },
+              { q: "Aşağıdakilerden hangisi hem devamlı (uzun ömürlü) hem de maddi birime örnektir?", opts: ["Trafik kazası", "Boşanma", "Apartman binası", "Evlilik töreni"], ans: 2, exp: "Apartman fiziksel varlığı olan (maddi) ve uzun süre var olan (devamlı) birimdir." }
             ]
           },
           {
-            id: 3, title: "Ünite 3: Tasnif ve Gruplama", sub: "Frekans, -den az varsayımı ve sınıf genişliği",
+            id: 3,
+            title: "Ünite 3: Tasnif ve Gruplama",
+            sub: "Frekans, -den az varsayımı ve sınıf sınırları",
             cards: [
-              { h: "1. Tasnif vs. Gruplama", list: [
-                "<strong>Tasnif:</strong> Aynı şıkları bir araya saymak (bilgi kaybı yok).",
-                "<strong>Gruplama:</strong> Yakın şıkları homojen aralıklarda toplamak.",
-                "<strong>-den az varsayımı:</strong> <code>0-10, 10-20</code> sınıflarında alt sınır dâhil, üst sınır hariçtir. Yani <strong>10</strong> değeri <code>10-20</code> sınıfına girer!"
-              ]}
+              {
+                h: "1. Tasnif ve Gruplama Farkı",
+                list: [
+                  "<strong>Frekans (n_i):</strong> Bir sayının veya özelliğin elimizdeki listede <strong>kaç kez geçtiği</strong>dir.",
+                  "<strong>Tasnif:</strong> Aynı değerleri alt alta saymaktır (Örn: 50 alan 3 kişi, 60 alan 5 kişi). Hiçbir bilgi kaybı olmaz.",
+                  "<strong>Gruplama:</strong> Çok farklı değer varsa (ör. 1'den 100'e tüm puanlar) bunları kutulara bölmektir (<code>0-20</code>, <code>20-40</code>...)."
+                ]
+              },
+              {
+                h: "2. '-den az' Varsayımı ve Çözümlü Örnek",
+                p: "<code>10-20</code> sınıfı <strong>'10 dahil, 20'den AZ'</strong> demektir. Yani sınırda duran sayı bir üst sınıfa geçer!",
+                list: [
+                  "<strong>Örnek Veri:</strong> <code>{4, 10, 15, 20, 22, 30}</code> — Sınıflar: <code>0-10, 10-20, 20-30, 30-40</code>.",
+                  "<strong>1. Adım:</strong> <code>4</code> → <code>0-10</code> kutusuna (1 kişi).",
+                  "<strong>2. Adım:</strong> <code>10</code> üstteki kutuya değil kendi alt sınırı olan <code>10-20</code> kutusuna girer! <code>15</code> de oraya → (2 kişi).",
+                  "<strong>3. Adım:</strong> <code>20</code> ve <code>22</code> → <code>20-30</code> kutusuna (2 kişi). <code>30</code> → <code>30-40</code> kutusuna (1 kişi)."
+                ]
+              }
             ],
-            traps: ["Sınıfları çok geniş tutmak homojenliği bozar ve bilgi kaybına yol açar."],
+            traps: [
+              "Sınıfları gereğinden fazla geniş tutmak (ör. 0-50, 50-100) <strong>homojenliği bozar ve bilgi kaybına</strong> yol açar.",
+              "Tek istisna: En son sınıf (ör. en yüksek not 100 ise <code>80-100</code>) kapalıdır, 100 bu sınıfa girer."
+            ],
             questions: [
-              { q: "Aynı şıkların bir araya toplanıp sayılmasına ne denir?", opts: ["Gruplama", "Tasnif", "Örnekleme", "Sınırlama"], ans: 1, exp: "Aynı şıkları saymak tasniftir." },
-              { q: "0-10, 10-20 gruplamasında -den az varsayımına göre 10 nereye girer?", opts: ["0-10", "10-20", "İkisine de", "Tasnife"], ans: 1, exp: "Alt sınır dâhil, üst sınır hariçtir → 10-20." },
-              { q: "Sınıfların gereğinden fazla geniş tutulması neye yol açar?", opts: ["Frekans artar", "Homojenlik artar", "Detay ve bilgi kaybı olur", "Tasnif büyür"], ans: 2, exp: "Bilgi kaybına yol açar." }
+              { q: "Sınıfların 0-25, 25-50, 50-75, 75-100 şeklinde kurulduğu bir dağılımda '-den az' varsayımına göre 50 puan alan öğrenci nereye yazılır?", opts: ["25-50 sınıfına", "50-75 sınıfına", "Her iki sınıfa yarımşar", "Listeden çıkarılır"], ans: 1, exp: "Alt sınır dâhil, üst sınır hariçtir; bu nedenle 50 değeri 50-75 sınıfına girer." },
+              { q: "Elimizdeki {8, 10, 12, 19, 20, 25} verilerini 0-10, 10-20, 20-30 diye gruplarsak 10-20 sınıfının frekansı kaç olur?", opts: ["1", "2", "3", "4"], ans: 2, exp: "10, 12 ve 19 değerleri 10-20 sınıfına girer (20 bir sonraki sınıfa gider). Toplam 3." },
+              { q: "Geçme notunun 50 olduğu bir sınavda sınıfları 0-30, 30-60, 60-100 diye açmanın en büyük sakıncası nedir?", opts: ["Frekans toplamı değişir", "Kalanlar ve geçenler aynı 30-60 sınıfında karışır (homojenlik bozulur)", "Hesaplama yapılamaz", "Tasnif olmaz"], ans: 1, exp: "30-60 aralığı hem kalanları hem geçenleri aynı kutuya koyarak homojenliği bozar." },
+              { q: "Aynı değerlerin tekrar sayısını bularak bilgi kaybı olmadan oluşturulan düzenleme hangisidir?", opts: ["Gruplama", "Tasnif", "Sturge kuralı", "Değişim aralığı"], ans: 1, exp: "Tasnifte her şık kendi adıyla sayıldığı için bilgi kaybı olmaz." },
+              { q: "Bir seride 'frekans' kavramı neyi ifade eder?", opts: ["En büyük değeri", "Bir değerin veya sınıfın kaç kez tekrar ettiğini", "Sınıf genişliğini", "Sıfır noktasını"], ans: 1, exp: "Frekans gözlem/tekrar sayısıdır." },
+              { q: "Gruplama yaparken sınıf genişliğinin gereğinden fazla büyük seçilmesi neye neden olur?", opts: ["Detay ve bilgi kaybının artmasına", "Sınıf sayısının sonsuza gitmesine", "Frekansın sıfırlanmasına", "Ölçeğin değişmesine"], ans: 0, exp: "Geniş sınıflar detayları gizler ve bilgi kaybını artırır." }
             ]
           },
           {
-            id: 4, title: "Ünite 4: Seriler ve Grafikler", sub: "Panel veri, sınıf orta noktası ve Serpilme diyagramı",
+            id: 4,
+            title: "Ünite 4: Seriler ve Grafikler",
+            sub: "Panel veri, Sınıf orta noktası formülü ve Grafik seçimi",
             cards: [
-              { h: "1. Seri & Grafik Kuralları", list: [
-                "<strong>Panel Veri:</strong> Hem zaman hem mekân birlikte değişir.",
-                "<strong>Sınıf Orta Noktası:</strong> <code>m = (Üst + Alt) / 2</code>. Genişlik: <code>c = Üst - Alt</code>.",
-                "<strong>Nitel Grafik:</strong> Çubuk, Daire dilimi | <strong>Nicel Grafik:</strong> Histogram (sınıflanmış), Serpilme diyagramı (2 nicel değişken ilişkisi)."
-              ]}
+              {
+                h: "1. Seri Türleri (Hangisi Hangisi?)",
+                list: [
+                  "<strong>Zaman Serisi:</strong> Yer aynı, zaman değişir (Türkiye'nin 2020–2025 enflasyonu).",
+                  "<strong>Mekân Serisi:</strong> Zaman aynı, yer değişir (2025 yılında 5 ilin nüfusu).",
+                  "<strong>Panel Veri:</strong> Hem zaman hem yer aynı anda değişir (5 ilin 2020–2025 arası nüfusları).",
+                  "<strong>Bileşik Seri:</strong> İki farklı değişken yan yana (aynı yıllardaki Dolar ve Euro kuru)."
+                ]
+              },
+              {
+                h: "2. Formüller ve Çözümlü Örnek",
+                list: [
+                  "<strong>Sınıf Orta Noktası:</strong> <code>m = (Alt Sınır + Üst Sınır) / 2</code>",
+                  "<strong>Sınıf Genişliği:</strong> <code>c = Üst Sınır - Alt Sınır</code>",
+                  "<strong>Daire Dilimi Açısı:</strong> <code>Açı = (Frekans / Toplam) × 360°</code> (veya <code>(Yüzde / 100) × 360°</code>)",
+                  "<strong>Örnek:</strong> <code>40-60</code> sınıfı için <code>m = (40+60)/2 = 50</code>, <code>c = 60-40 = 20</code>. Toplam 40 kişiden 10'u bu gruptaysa daire açısı: <code>(10/40) × 360° = 90°</code>."
+                ]
+              }
             ],
-            traps: ["Çubuk grafik nitel, Histogram ise sınıflanmış nicel veriler içindir."],
+            traps: [
+              "<strong>Çubuk grafik</strong> nitel (kategorik) veriler için, <strong>Histogram</strong> ise bitişik sütunlarla sınıflanmış nicel veriler içindir.",
+              "İki sayısal değişkenin (ör. gelir ile harcama) ilişkisini nokta nokta gösteren grafik <strong>Serpilme Diyagramı</strong>dır."
+            ],
             questions: [
-              { q: "Hem zaman hem mekân vasıflarını barındıran seriye ne denir?", opts: ["Bileşik", "Bölünme", "Panel veri", "Basit"], ans: 2, exp: "Panel veriler." },
-              { q: "20-40 sınıfının orta noktası (m) ve genişliği (c) kaçtır?", opts: ["30 ve 20", "20 ve 30", "60 ve 20", "30 ve 40"], ans: 0, exp: "(20+40)/2 = 30 ve 40-20 = 20." },
-              { q: "İki nicel özelliğin ilişkisini noktalarla gösteren grafik?", opts: ["Histogram", "Bindirmeli", "Poligon", "Serpilme diyagramı"], ans: 3, exp: "Serpilme diyagramı." }
+              { q: "10 farklı şehrin 2021, 2022 ve 2023 yıllarındaki işsizlik oranlarını gösteren tablo hangi seri türüdür?", opts: ["Zaman serisi", "Mekân serisi", "Panel veri", "Basit seri"], ans: 2, exp: "Hem mekân (10 şehir) hem zaman (3 yıl) boyutu birlikte olduğu için Panel Veridir." },
+              { q: "35-55 sınıfının sınıf orta noktası (m) ve sınıf genişliği (c) sırasıyla kaçtır?", opts: ["45 ve 20", "40 ve 20", "45 ve 15", "90 ve 20"], ans: 0, exp: "m = (35+55)/2 = 45, c = 55-35 = 20." },
+              { q: "Bir ankette %30 paya sahip olan seçeneğin daire grafiğindeki merkez açısı kaç derecedir?", opts: ["30°", "90°", "108°", "120°"], ans: 2, exp: "(30 / 100) × 360° = 108°." },
+              { q: "Sınıflanmış sürekli nicel bir seriyi görselleştirmek için sütunların bitişik çizildiği grafik hangisidir?", opts: ["Daire grafiği", "Çubuk grafik", "Histogram", "Bindirmeli grafik"], ans: 2, exp: "Sınıflanmış nicel seriler için Histogram kullanılır." },
+              { q: "Histogram sütunlarının üst kenarlarının orta noktalarını doğru parçalarıyla birleştirince hangi grafik oluşur?", opts: ["Serpilme diyagramı", "Dağılım poligonu", "Daire grafiği", "Zaman grafiği"], ans: 1, exp: "Üst orta noktaların birleştirilmesiyle Dağılım Poligonu elde edilir." },
+              { q: "Çalışanların eğitim saati ile satış miktarı arasındaki ilişkiyi görmek için en uygun grafik hangisidir?", opts: ["Daire grafiği", "Serpilme diyagramı", "Çubuk grafik", "Basit seri"], ans: 1, exp: "İki nicel değişkenin ilişkisini Serpilme Diyagramı gösterir." }
             ]
           },
           {
-            id: 5, title: "Ünite 5: Aritmetik Ortalama", sub: "Analitik ortalamalar ve frekansla bölme kuralı",
+            id: 5,
+            title: "Ünite 5: Aritmetik Ortalama",
+            sub: "Basit, frekanslı, sınıflanmış ve ağırlıklı ortalama formülleri",
             cards: [
-              { h: "1. Aritmetik Ortalama (X̄)", list: [
-                "<strong>Formül:</strong> Basit <code>ΣX/n</code> | Tasnif <code>Σ(n·X)/Σn</code> | Sınıflanmış <code>Σ(n·m)/Σn</code>.",
-                "En az <strong>aralık</strong> düzeyi gerekir; aşırı uç değerlere <strong>en hassas</strong> ortalamadır."
-              ]}
+              {
+                h: "1. Formüller ve Harflerin Anlamı",
+                p: "<code>X̄</code> = Aritmetik Ortalama, <code>n_i</code> = Frekans (kişi sayısı), <code>m_i</code> = Sınıf orta noktası, <code>t_i</code> = Ağırlık/katsayı.",
+                list: [
+                  "<strong>Basit seri:</strong> <code>X̄ = (Hepsini Topla) / (Kaç Tane Var)</code>",
+                  "<strong>Tasnif edilmiş (frekanslı):</strong> <code>X̄ = Σ(n_i · X_i) / Σn_i</code> (Her sayıyı kendi frekansıyla çarp, topla, <strong>toplam kişiye</strong> böl).",
+                  "<strong>Sınıflanmış seri:</strong> <code>X̄ = Σ(n_i · m_i) / Σn_i</code> (Sınıfın yerine orta noktasını <code>m_i</code> yaz!).",
+                  "<strong>Ağırlıklı ortalama:</strong> <code>X̄ = Σ(t_i · X_i) / Σt_i</code> (Vize/Final hesabı gibi!)."
+                ]
+              },
+              {
+                h: "2. Adım Adım Çözümlü Örnek",
+                list: [
+                  "<strong>Soru:</strong> Vize (%40 ağırlık) = 60, Final (%60 ağırlık) = 85 ise dönem ortalaması kaçtır?",
+                  "<strong>1. Adım:</strong> Her notu ağırlığıyla çarp: <code>(60 × 40) + (85 × 60) = 2400 + 5100 = 7500</code>.",
+                  "<strong>2. Adım:</strong> Ağırlıkların toplamına (<code>40 + 60 = 100</code>) böl: <code>7500 / 100 = 75</code>."
+                ]
+              }
             ],
-            traps: ["Tasnif edilmiş seride satır sayısına değil <strong>toplam frekansa (Σn)</strong> bölünür!"],
+            traps: [
+              "Frekanslı tabloda paydaya <strong>satır sayısını değil</strong>, <code>Σn_i</code> (toplam frekansı) yaz!",
+              "Aritmetik ortalama uç (çok büyük/çok küçük) değerlerden <strong>en çok etkilenen</strong> ortalamadır."
+            ],
             questions: [
-              { q: "Hangisi analitik (duyarlı) ortalamalardan biri DEĞİLDİR?", opts: ["Aritmetik", "Geometrik", "Kareli", "Mod"], ans: 3, exp: "Mod ve medyan analitik değildir." },
-              { q: "X = {10, 20} ve frekans n = {3, 7} ise aritmetik ortalama kaçtır?", opts: ["15", "17", "14", "85"], ans: 1, exp: "(30 + 140) / 10 = 17." },
-              { q: "Aritmetik ortalama için veri en az hangi düzeyde olmalıdır?", opts: ["Sınıflama", "Sıralama", "Aralık", "Kategorik"], ans: 2, exp: "En az aralık ölçüm düzeyi gerekir." }
+              { q: "Bir sınıfta 4 kişi 50, 6 kişi 80 almıştır. Sınıfın aritmetik ortalaması kaçtır?", opts: ["65", "68", "70", "62"], ans: 1, exp: "(4×50 + 6×80) / (4+6) = (200+480) / 10 = 680 / 10 = 68." },
+              { q: "0-10 (2 kişi), 10-20 (3 kişi) şeklindeki sınıflanmış serinin aritmetik ortalaması kaçtır?", opts: ["10", "11", "12", "15"], ans: 1, exp: "Orta noktalar: m1=5, m2=15. X̄ = (2×5 + 3×15) / (2+3) = (10+45)/5 = 55/5 = 11." },
+              { q: "3 kredilik dersten 70, 5 kredilik dersten 90 alan öğrencinin ağırlıklı ortalaması kaçtır?", opts: ["80", "82,5", "85", "78"], ans: 1, exp: "(3×70 + 5×90) / (3+5) = (210+450)/8 = 660/8 = 82,5." },
+              { q: "4 sayının aritmetik ortalaması 15'tir. Bu gruba 35 sayısı eklenirse yeni ortalama kaç olur?", opts: ["18", "19", "20", "25"], ans: 1, exp: "4 sayının toplamı 4×15=60. 35 eklenince toplam 95, sayı adedi 5. 95/5 = 19." },
+              { q: "Aşağıdaki özelliklerden hangisi aritmetik ortalama için YANLIŞTIR?", opts: ["En az aralık ölçeği gerektirir", "Aşırı uç değerlere karşı duyarsızdır", "Serideki tüm değerleri kullanır", "Cebirsel işlemlere elverişlidir"], ans: 1, exp: "Aritmetik ortalama aşırı uç değerlere karşı çok duyarlıdır (etkilenir)." },
+              { q: "Bir şirkette 9 çalışanın maaş ortalaması 20.000 TL'dir. 120.000 TL maaşlı müdür de eklenirse ortalama kaça çıkar?", opts: ["25.000", "30.000", "35.000", "70.000"], ans: 1, exp: "9×20.000 = 180.000. Müdürle toplam 300.000 TL, 10 kişi → 30.000 TL." }
             ]
           },
           {
-            id: 6, title: "Ünite 6: Geometrik ve Kareli Ortalama", sub: "Ne zaman GO, ne zaman KO kullanılır?",
+            id: 6,
+            title: "Ünite 6: Geometrik ve Kareli Ortalama",
+            sub: "Ne zaman GO, ne zaman KO? Adım adım kök ve üs hesapları",
             cards: [
-              { h: "1. Karar Kuralı (Çok Kolay!)", list: [
-                "<strong>Geometrik Ortalama (GO):</strong> Aşırı büyük/küçük değerler varsa veya oran sabit (geometrik dizi) ise kullanılır. <strong>0 veya negatif değer varsa hesaplanamaz!</strong>",
-                "<strong>Kareli Ortalama (KO):</strong> Seri toplamı <strong>0</strong> ise veya <strong>negatif değerler</strong> varsa kullanılır: <code>KO = √(ΣX²/n)</code>."
-              ]}
+              {
+                h: "1. Hangisini Ne Zaman Seçeceksin?",
+                list: [
+                  "<strong>Geometrik Ortalama (GO):</strong> Sayılar arasında <strong>aşırı uç değer</strong> varsa veya <strong>katlanarak büyüme (oran/faiz)</strong> varsa seçilir. Formül: <code>GO = (X_1 · X_2 · ... · X_n)^(1/n)</code> (Sayıları çarp, kaç taneyse o dereceden kökünü al). <strong>Dikkat:</strong> İçinde 0 veya eksi sayı varsa GO <strong>hesaplanamaz!</strong>",
+                  "<strong>Kareli Ortalama (KO):</strong> Sayıların içinde <strong>negatif (-)</strong> değer varsa veya sayılar toplamı <strong>0</strong> ise seçilir. Formül: <code>KO = √(ΣX_i² / n)</code>."
+                ]
+              },
+              {
+                h: "2. Adım Adım Çözümlü Örnekler",
+                list: [
+                  "<strong>GO Örneği:</strong> <code>4</code> ve <code>16</code> sayılarının geometrik ortalaması? <strong>1.</strong> Çarp: <code>4 × 16 = 64</code>. <strong>2.</strong> 2 sayı olduğu için karekök al: <code>√64 = 8</code>!",
+                  "<strong>KO Örneği:</strong> <code>-4, 0, 4</code> sayılarının kareli ortalaması? <strong>1.</strong> Karelerini al: <code>16, 0, 16</code>. <strong>2.</strong> Topla ve 3'e böl: <code>32 / 3 = 10,67</code>. <strong>3.</strong> Karekök al: <code>√10,67 ≈ 3,27</code>!"
+                ]
+              }
             ],
-            traps: ["KO hesabında son adımda <strong>karekök almayı</strong>, GO hesabında <strong>antilog almayı</strong> unutma!"],
+            traps: [
+              "KO hesabında karelerin ortalamasını bulduktan sonra <strong>karekök almayı UNUTMA!</strong>",
+              "Negatif veya sıfır içeren seride geometrik ortalama hesaplanmaz, <strong>kareli ortalama</strong> kullanılır."
+            ],
             questions: [
-              { q: "Seride aşırı büyük/küçük değerler varsa hangi ortalama tercih edilir?", opts: ["Aritmetik", "Geometrik", "Kareli", "Mod"], ans: 1, exp: "Geometrik ortalama aşırı değerlerden az etkilenir." },
-              { q: "2, 5, 9 değerlerinin kareli ortalaması yaklaşık kaçtır?", opts: ["36,67", "6,055", "5,33", "7,22"], ans: 1, exp: "√((4+25+81)/3) = √36,67 ≈ 6,055." },
-              { q: "-2, 1, -1, 2 serisinin (toplamı sıfır ve negatifli) ortalaması neyle hesaplanır?", opts: ["Aritmetik", "Geometrik", "Kareli ortalama", "Ortanca"], ans: 2, exp: "Negatif/sıfır toplamda Kareli Ortalama." }
+              { q: "3 ve 27 sayılarının geometrik ortalaması kaçtır?", opts: ["15", "9", "12", "81"], ans: 1, exp: "2 sayı olduğu için √(3 × 27) = √81 = 9." },
+              { q: "1, 2, 4, 8 sayılarının geometrik ortalaması yaklaşık kaçtır? (64 = 2^6)", opts: ["3,75", "2,83", "4", "8"], ans: 1, exp: "Çarpım = 1×2×4×8 = 64. 4. dereceden kök: ⁴√64 = √8 ≈ 2,83." },
+              { q: "3 ve 4 sayılarının kareli ortalaması yaklaşık kaçtır?", opts: ["3,5", "3,54", "12,5", "5"], ans: 1, exp: "KO = √((3² + 4²) / 2) = √(25 / 2) = √12,5 ≈ 3,54." },
+              { q: "-2, -1, 0, 1, 2 şeklindeki sıcaklık verisinin ortalama büyüklüğü hangi yöntemle bulunmalıdır?", opts: ["Geometrik ortalama", "Kareli ortalama", "Aritmetik ortalama", "Mod"], ans: 1, exp: "Negatif değerler ve sıfır toplamı olduğu için Kareli Ortalama kullanılır." },
+              { q: "Bir yatırım 1. yıl 4 katına, 2. yıl 9 katına çıktıysa ortalama yıllık büyüme çarpanı (GO) kaçtır?", opts: ["6,5", "6", "5", "36"], ans: 1, exp: "GO = √(4 × 9) = √36 = 6 kat." },
+              { q: "Aşağıdaki serilerden hangisinin geometrik ortalaması HESAPLANAMAZ?", opts: ["2, 5, 10", "1, 100, 1000", "0, 4, 8", "3, 3, 3"], ans: 2, exp: "Seride 0 bulunduğu için (log 0 tanımsız / çarpım 0 olacağından) GO hesaplanamaz." }
             ]
           },
           {
-            id: 7, title: "Ünite 7: Mod ve Medyan", sub: "Analitik olmayan ortalamalar ve asimetri yönü",
+            id: 7,
+            title: "Ünite 7: Mod ve Medyan (Analitik Olmayan Ortalamalar)",
+            sub: "Sıralama, Mod sınıfı formülü ve Çarpıklık (Asimetri)",
             cards: [
-              { h: "1. Mod, Medyan & Simetri", list: [
-                "<strong>Mod:</strong> En çok tekrar eden (Nominal dâhil her ölçekte bulunur). Sınıflanmışta sınıf genişlikleri eşit olmalıdır.",
-                "<strong>Medyan:</strong> Küçükten büyüğe sıralı serinin tam ortası <code>(n+1)/2</code>.",
-                "<strong>Pozitif Asimetri (Sağa uzun):</strong> <code>Mod < Medyan < Aritmetik Ort.</code>"
-              ]}
+              {
+                h: "1. Mod & Medyan Nasıl Bulunur?",
+                list: [
+                  "<strong>Mod:</strong> En çok tekrar eden sayı. Nominal (sözel) veride bile bulunur! Sınıflanmış formül (eşit genişlik şart!): <code>Mod = l_alt + [Δ_1 / (Δ_1 + Δ_2)] · c</code>. Burada <code>Δ_1</code> = mod sınıfı frekansı − önceki frekans; <code>Δ_2</code> = mod sınıfı frekansı − sonraki frekans.",
+                  "<strong>Medyan:</strong> Önce sayıları <strong>küçükten büyüğe sırala!</strong> Tam ortadaki sayı medyandır (çift adet varsa ortadaki iki sayının ortalaması).",
+                  "<strong>Asimetri Kuralı:</strong> Simetrik: <code>AO = Medyan = Mod</code>. Sağ kuyruk uzunsa (Pozitif asimetrik): <code>Mod < Medyan < AO</code>."
+                ]
+              },
+              {
+                h: "2. Adım Adım Mod Formülü Örneği",
+                list: [
+                  "<strong>Tablo:</strong> <code>10-20 (n=3)</code>, <code>20-30 (n=9)</code>, <code>30-40 (n=5)</code>.",
+                  "<strong>1. Adım:</strong> En kalabalık sınıf <code>20-30</code> (n=9). Alt sınırı <code>l_alt = 20</code>, genişlik <code>c = 10</code>.",
+                  "<strong>2. Adım:</strong> <code>Δ_1 = 9 - 3 = 6</code> (öncekiyle fark). <code>Δ_2 = 9 - 5 = 4</code> (sonrakiyle fark).",
+                  "<strong>3. Adım:</strong> <code>Mod = 20 + [6 / (6+4)] × 10 = 20 + 6 = 26</code>!"
+                ]
+              }
             ],
-            traps: ["Medyan bulmadan önce mutlaka <strong>küçükten büyüğe sırala</strong>!"],
+            traps: [
+              "Medyan bulmadan önce diziyi <strong>sıralamayı</strong> unutma!",
+              "Sınıflanmış mod için <strong>sınıf genişlikleri eşit</strong> olmalıdır; medyan ise eşit olmasa da bulunur."
+            ],
             questions: [
-              { q: "12 gözlemli (2,3,5,6,7,7,8,8,8,9,9,10) serinin medyanı?", opts: ["7", "7,5", "8", "8,5"], ans: 1, exp: "6. değer (7) ile 7. değerin (8) ortalaması 7,5." },
-              { q: "Pozitif asimetrik (sağ kuyruğu uzun) dağılımda sıralama nasıldır?", opts: ["AO < Medyan < Mod", "Mod < Medyan < AO", "AO = Medyan = Mod", "Medyan < Mod < AO"], ans: 1, exp: "Büyük değerler AO'yu sağa çeker: Mod < Medyan < AO." },
-              { q: "Sınıflanmış seride mod hesaplamasının ön koşulu nedir?", opts: ["Çift sayı", "Sınıf genişliklerinin eşit olması", "5'ten az sınıf", "Nitel veri"], ans: 1, exp: "Sınıf genişlikleri eşit olmalıdır." }
+              { q: "Sırasız verilen {14, 5, 22, 8, 10} serisinin medyanı kaçtır?", opts: ["22", "10", "8", "11,8"], ans: 1, exp: "Önce sırala: 5, 8, 10, 14, 22 → Ortadaki sayı 10'dur." },
+              { q: "{4, 7, 9, 12} serisinin medyanı kaçtır?", opts: ["7", "9", "8", "8,5"], ans: 2, exp: "Çift sayıda veri var; ortadaki 7 ve 9'un ortalaması (7+9)/2 = 8." },
+              { q: "0-20 (n=2), 20-40 (n=8), 40-60 (n=4) sınıflanmış serisinin modu kaçtır?", opts: ["20", "30", "32", "35"], ans: 2, exp: "Δ1=8-2=6, Δ2=8-4=4, c=20. Mod = 20 + (6/10)×20 = 20 + 12 = 32." },
+              { q: "Bir sınıfta herkesin notu 50-70 arasıyken bir kişinin 500 puan aldığı bir seride hangisi aşırı uç değerden ETKİLENMEZ?", opts: ["Aritmetik ortalama", "Kareli ortalama", "Medyan", "Değişim aralığı"], ans: 2, exp: "Medyan (ve mod) uç değerlerden etkilenmez." },
+              { q: "Bir gelir dağılımında birkaç milyoner yüzünden sağ kuyruk çok uzamışsa (pozitif asimetri) doğru sıralama hangisidir?", opts: ["AO < Medyan < Mod", "Mod < Medyan < AO", "AO = Medyan = Mod", "Medyan < AO < Mod"], ans: 1, exp: "Milyonerler aritmetik ortalamayı yukarı (sağa) çeker → Mod < Medyan < AO." },
+              { q: "Tüm sayıların eşit sayıda (ör. her biri 2 kez) tekrar ettiği bir seride mod için ne söylenir?", opts: ["Mod ortalamaya eşittir", "Mod yoktur", "Mod sıfırdır", "Çift modludur"], ans: 1, exp: "Öne çıkan bir değer olmadığı için mod yoktur." }
             ]
           },
           {
-            id: 8, title: "Ünite 8: Dağılma Ölçüleri", sub: "Değişim aralığı, Varyans (σ²) ve Standart Sapma (σ)",
+            id: 8,
+            title: "Ünite 8: Dağılma Ölçüleri",
+            sub: "Değişim aralığı, Ortalama sapma, Varyans (σ²) ve Standart sapma (σ)",
             cards: [
-              { h: "1. Temel Formüller", list: [
-                "<strong>Değişim Aralığı:</strong> <code>X_maks - X_min</code>.",
-                "<strong>Standart Sapma (σ):</strong> <code>σ = √(KO² - X̄²)</code>. Tüm sayılar eşitse <code>σ = 0</code>.",
-                "<strong>Varyans (σ²):</strong> Standart sapmanın karesi (karekök alınmamış hali)."
-              ]}
+              {
+                h: "1. Formüller Ne Anlatır?",
+                list: [
+                  "<strong>Değişim Aralığı:</strong> <code>En Büyük - En Küçük</code> (Verinin ne kadar yayıldığını kabaca gösterir).",
+                  "<strong>Ortalama Sapma:</strong> Her sayının ortalamadan uzaklığının (mutlak değer) ortalaması: <code>Σ|X_i - X̄| / n</code>.",
+                  "<strong>Varyans (σ²):</strong> Ortalamadan farkların <strong>karelerinin</strong> ortalaması: <code>σ² = Σ(X_i - X̄)² / n</code> (veya kısa yol: <code>σ² = KO² - X̄²</code>).",
+                  "<strong>Standart Sapma (σ):</strong> Varyansın <strong>kareköküdür</strong>! <code>σ = √(Varyans)</code>."
+                ]
+              },
+              {
+                h: "2. Adım Adım Çözümlü Örnek",
+                list: [
+                  "<strong>Sayılar:</strong> <code>{4, 6, 8}</code>. Ortalaması <code>X̄ = 6</code>.",
+                  "<strong>1. Adım (Farklar):</strong> <code>4-6 = -2</code>, <code>6-6 = 0</code>, <code>8-6 = +2</code>.",
+                  "<strong>2. Adım (Kareleri topla ve 3'e böl → Varyans):</strong> <code>((-2)² + 0² + 2²) / 3 = (4+0+4)/3 = 8/3 ≈ 2,67</code>.",
+                  "<strong>3. Adım (Karekök → Standart Sapma):</strong> <code>σ = √2,67 ≈ 1,63</code>."
+                ]
+              }
             ],
-            traps: ["Soru <strong>Varyans</strong> soruyorsa karekök ALMA; <strong>Standart Sapma</strong> soruyorsa karekök AL."],
+            traps: [
+              "Soru <strong>Varyans</strong> soruyorsa karekök ALMA; <strong>Standart Sapma</strong> soruyorsa karekök AL!",
+              "<code>σ = √(KO² - X̄²)</code> formülünde karelerle kök sadeleşmez; mutlaka önce kare alıp çıkar, sonra kök al."
+            ],
             questions: [
-              { q: "12, 14, 16, 19, 25, 34 serisinin değişim aralığı kaçtır?", opts: ["12", "22", "23", "34"], ans: 1, exp: "34 - 12 = 22." },
-              { q: "Ortalaması 9, kareli ortalaması 15 olan serinin standart sapması?", opts: ["6", "12", "24", "144"], ans: 1, exp: "√(15² - 9²) = √(225 - 81) = √144 = 12." },
-              { q: "Tüm gözlem değerleri birbirine eşitse standart sapma kaç olur?", opts: ["1", "Ortalamaya eşit", "0", "Hesaplanamaz"], ans: 2, exp: "Fark olmadığı için σ = 0." }
+              { q: "10, 15, 20 sayılarının standart sapması yaklaşık kaçtır?", opts: ["25", "16,67", "4,08", "5"], ans: 2, exp: "X̄=15. Farklar: -5, 0, +5. Varyans = (25+0+25)/3 = 16,67. σ = √16,67 ≈ 4,08." },
+              { q: "Standart sapması 6 olan bir serinin varyansı kaçtır?", opts: ["√6", "12", "36", "3"], ans: 2, exp: "Varyans standart sapmanın karesidir: 6² = 36." },
+              { q: "Aritmetik ortalaması 8, kareli ortalaması 10 olan bir serinin standart sapması kaçtır?", opts: ["2", "6", "36", "4"], ans: 1, exp: "σ = √(10² - 8²) = √(100 - 64) = √36 = 6." },
+              { q: "Bir sınıftaki tüm öğrenciler aynı (70) puanı aldıysa standart sapma ne olur?", opts: ["70", "1", "0", "Hesaplanamaz"], ans: 2, exp: "Hiç sapma/fark olmadığı için σ = 0 olur." },
+              { q: "{3, 5, 7} serisinin ortalama (mutlak) sapması kaçtır?", opts: ["0", "1,33", "2", "4"], ans: 1, exp: "X̄=5. Mutlak farklar: |3-5|=2, |5-5|=0, |7-5|=2. Toplam 4 / 3 ≈ 1,33." },
+              { q: "Biri TL, diğeri Dolar cinsinden iki seriyi karşılaştırırken neden doğrudan standart sapmaya bakılmaz?", opts: ["Standart sapma her zaman 0 çıkar", "Standart sapma ölçü birimine bağımlıdır", "Varyans daha büyüktür", "Mod gerektirir"], ans: 1, exp: "Standart sapma orijinal birim cinsindendir; farklı birimleri kıyaslayamaz." }
             ]
           },
           {
-            id: 9, title: "Ünite 9: Nispi Dağılma Ölçüleri", sub: "Değişim Katsayısı (DK) ve z-Skoru",
+            id: 9,
+            title: "Ünite 9: Nispi Dağılma Ölçüleri (DK ve z-Skoru)",
+            sub: "Değişim katsayısı ile homojenlik kıyaslama ve z-skoru hesabı",
             cards: [
-              { h: "1. DK ve z-Skoru", list: [
-                "<strong>Değişim Katsayısı (DK):</strong> <code>(σ / X̄) · 100</code>. Birimi farklı serileri kıyaslar; <strong>DK küçük olan daha homojendir</strong>.",
-                "<strong>Standart Değer (z):</strong> <code>z = (X - X̄) / σ</code>. Çan eğrisi / bağıl not mantığıdır."
-              ]}
+              {
+                h: "1. Değişim Katsayısı (DK) Ne İşe Yarar?",
+                list: [
+                  "Elma (kg) ile karpuzun (ton) standart sapmasını doğrudan kıyaslayamazsın. Birimi yok etmek için standart sapmayı ortalamaya böleriz: <code>DK = (σ / X̄) · 100</code>.",
+                  "<strong>Altın Kural:</strong> <strong>DK'sı KÜÇÜK olan seri daha homojendir</strong> (yani değerler birbirine daha yakın ve tutarlıdır)."
+                ]
+              },
+              {
+                h: "2. Standart Değer (z-Skoru) ve Çözümlü Örnek",
+                list: [
+                  "<strong>Formül:</strong> <code>z = (X - X̄) / σ</code> (Öğrencinin notundan sınıf ortalamasını çıkar, standart sapmaya böl).",
+                  "<strong>Örnek:</strong> Fizikten <code>68</code> aldın (sınıf ort: <code>60</code>, <code>σ=4</code>) → <code>z = (68-60)/4 = +2,0</code>. Kimyadan <code>80</code> aldın (sınıf ort: <code>70</code>, <code>σ=10</code>) → <code>z = (80-70)/10 = +1,0</code>. Sınıfa göre <strong>Fizikte daha başarılısın!</strong>"
+                ]
+              }
             ],
-            traps: ["<code>X < X̄</code> ise <code>z</code> mutlaka <strong>negatif</strong> çıkar!"],
+            traps: [
+              "Notun ortalamadan küçükse (<code>X < X̄</code>) z-skoru mutlaka <strong>eksi (-)</strong> çıkar!",
+              "z-dönüşümü yapılan yeni serinin ortalaması <strong>0</strong>, standart sapması <strong>1</strong> olur."
+            ],
             questions: [
-              { q: "Standart sapması 5, ortalaması 11 olan serinin değişim katsayısı?", opts: ["%2,2", "%45,45", "%220", "%0,45"], ans: 1, exp: "(5 / 11) × 100 ≈ %45,45." },
-              { q: "Ortalaması 80, standart sapması 10 olan dağılımda 70 puanın z değeri?", opts: ["-1", "0", "+1", "-0,1"], ans: 0, exp: "(70 - 80) / 10 = -1." },
-              { q: "Birimleri farklı iki serinin homojenliğini kıyaslamak için ne kullanılır?", opts: ["Varyans", "Standart sapma", "Değişim aralığı", "Değişim katsayısı"], ans: 3, exp: "Değişim katsayısı birimsizdir." }
+              { q: "Ortalaması 40, standart sapması 8 olan bir serinin değişim katsayısı (DK) yüzde kaçtır?", opts: ["%5", "%20", "%32", "%50"], ans: 1, exp: "DK = (8 / 40) × 100 = 0,2 × 100 = %20." },
+              { q: "A şubesinin DK'sı %18, B şubesinin DK'sı %32 ise hangisi söylenebilir?", opts: ["B şubesi daha homojendir", "A şubesi daha homojendir", "İkisi eşit dağılmıştır", "A şubesinin ortalaması büyüktür"], ans: 1, exp: "Değişim katsayısı küçük olan seri (A şubesi) daha homojendir." },
+              { q: "Ortalaması 75, standart sapması 5 olan sınavda 65 alan bir öğrencinin z-skoru nedir?", opts: ["+2", "-2", "-10", "-0,5"], ans: 1, exp: "z = (65 - 75) / 5 = -10 / 5 = -2." },
+              { q: "Standart z-değerine dönüştürülmüş bir serinin aritmetik ortalaması ve standart sapması kaça eşit olur?", opts: ["1 ve 0", "0 ve 1", "100 ve 10", "0 ve 0"], ans: 1, exp: "z-dönüşümünde ortalama 0, standart sapma (ve varyans) 1 olur." },
+              { q: "X grubu: X̄=200, σ=20. Y grubu: X̄=50, σ=10. Hangisinin nispi dağılımı daha düşüktür?", opts: ["X grubu (%10 < %20)", "Y grubu (%20 < %10)", "Eşittirler", "Bulunamaz"], ans: 0, exp: "DK_X = (20/200)×100 = %10; DK_Y = (10/50)×100 = %20. X daha homojen." },
+              { q: "Bir öğrencinin z-skoru 0 çıkarsa bu ne anlama gelir?", opts: ["Sınavdan 0 almıştır", "Tam sınıf ortalaması kadar not almıştır", "En düşük notu almıştır", "En yüksek notu almıştır"], ans: 1, exp: "z = (X - X̄)/σ = 0 olması için X = X̄ olmalıdır." }
             ]
           },
           {
-            id: 10, title: "Ünite 10: Olasılık Temel Kavramlar", sub: "Bağdaşan/bağdaşmayan, Koşullu olasılık, Permütasyon/Kombinasyon",
+            id: 10,
+            title: "Ünite 10: Olasılık Temel Kavramlar",
+            sub: "Bağdaşan olaylar, Koşullu olasılık, Permütasyon ve Kombinasyon",
             cards: [
-              { h: "1. Olasılık Kuralları", list: [
-                "<strong>Bağdaşan Olay:</strong> Ortak eleman varsa çıkarılır: <code>P(A∪B) = P(A) + P(B) - P(A∩B)</code>.",
-                "<strong>Koşullu:</strong> <code>P(B/A) = P(A∩B) / P(A)</code> (koşul ikinci yazılan!).",
-                "<strong>Sıra önemliyse:</strong> Permütasyon | <strong>Sıra önemsizse (komisyon/grup):</strong> Kombinasyon."
-              ]}
+              {
+                h: "1. Olasılık Kuralları",
+                list: [
+                  "<strong>Temel Kural:</strong> <code>P = İstenen Durum / Tüm Durumlar</code> (0 ile 1 arasında olur).",
+                  "<strong>Bağdaşan Olay (Ortak eleman varsa):</strong> <code>P(A veya B) = P(A) + P(B) - P(A ve B)</code> (Ortak elemanı iki kere saymamak için 1 kere çıkar!).",
+                  "<strong>Koşullu Olasılık:</strong> <code>P(B / A) = P(A ve B) / P(A)</code> (Sağ taraftaki <code>A</code> kesinleşmiş şarttır, paydaya hep o yazılır!)."
+                ]
+              },
+              {
+                h: "2. Permütasyon mu Kombinasyon mu?",
+                list: [
+                  "<strong>Permütasyon (Sıra ÖNEMLİ):</strong> Yarışta 1., 2., 3. sıralama veya 4 kişiyi 4 koltuğa oturtma → <code>n! / (n-k)!</code>. Örn: 4 kişiden 2 kişiye başkan-yardımcı: <code>4 × 3 = 12</code>.",
+                  "<strong>Kombinasyon (Sıra ÖNEMSİZ):</strong> Sadece grup/ekip/komisyon seçme → <code>n! / [k!(n-k)!]</code>. Örn: 6 kişiden 2 kişilik ekip: <code>(6 × 5) / 2 = 15</code>."
+                ]
+              }
             ],
-            traps: ["Ortak elemanı çıkarmayı unutma! <code>P(B/A)</code>'da payda <code>P(A)</code>'dır."],
+            traps: [
+              "Zar veya kart sorularında ortak eleman varsa <strong>kesişimi çıkarmayı unutma</strong>!",
+              "Komisyon / ekip seçimi = <strong>Kombinasyon</strong>; sıralama / koltuk / ödül dağıtımı = <strong>Permütasyon</strong>."
+            ],
             questions: [
-              { q: "Zar atıldığında tek sayı VEYA 4'ten büyük gelme olasılığı?", opts: ["3/6", "4/6", "5/6", "2/6"], ans: 1, exp: "{1,3,5} + {5,6} - {5} = 3/6 + 2/6 - 1/6 = 4/6." },
-              { q: "Desteden çekilen kartın kupa olması koşuluyla as olması P(As/Kupa)?", opts: ["1/52", "1/13", "1/4", "4/52"], ans: 1, exp: "(1/52) / (13/52) = 1/13." },
-              { q: "5 kişiden 3 kişilik komisyon kaç farklı şekilde seçilir?", opts: ["60", "15", "10", "5"], ans: 2, exp: "C(5,3) = 10." }
+              { q: "Hilesiz bir zarda çift sayı VEYA 3'ten küçük bir sayı gelmesi olasılığı nedir?", opts: ["4/6", "5/6", "3/6", "2/6"], ans: 0, exp: "Çiftler {2,4,6} (3/6), 3'ten küçükler {1,2} (2/6). Ortak {2} (1/6) çıkarılır: 3/6 + 2/6 - 1/6 = 4/6." },
+              { q: "6 öğrenciden 2 kişilik bir proje grubu kaç farklı şekilde seçilebilir?", opts: ["30", "15", "12", "36"], ans: 1, exp: "Grup seçiminde sıra önemsiz → C(6,2) = (6×5)/2 = 15." },
+              { q: "5 yarışmacıdan 1., 2. ve 3. olanlar kaç farklı şekilde sıralanabilir?", opts: ["10", "15", "60", "125"], ans: 2, exp: "Sıra önemli → P(5,3) = 5 × 4 × 3 = 60." },
+              { q: "Bir torbada 3 kırmızı, 7 mavi top var. Çekilen topun kırmızı olmaması olasılığı nedir?", opts: ["0,3", "0,7", "0,5", "1"], ans: 1, exp: "1 - 0,3 = 0,7 (veya 7/10)." },
+              { q: "P(A) = 0,5 ve P(A ∩ B) = 0,2 ise A gerçekleştiğinde B'nin gerçekleşme olasılığı P(B/A) kaçtır?", opts: ["0,1", "0,4", "0,7", "2,5"], ans: 1, exp: "P(B/A) = P(A∩B) / P(A) = 0,2 / 0,5 = 0,4." },
+              { q: "İki zar aynı anda atıldığında ikisinin de 6 gelme olasılığı nedir? (Bağımsız olaylar)", opts: ["1/6", "2/6", "1/36", "1/12"], ans: 2, exp: "(1/6) × (1/6) = 1/36." }
             ]
           },
           {
-            id: 11, title: "Ünite 11: Tesadüfi Değişken & Beklenen Değer", sub: "Olasılık dağılımı şartları ve E(X) hesabı",
+            id: 11,
+            title: "Ünite 11: Tesadüfi Değişken ve Beklenen Değer",
+            sub: "Olasılık dağılımı şartları ve E(X) hesabı",
             cards: [
-              { h: "1. Olasılık Dağılımı & E(X)", list: [
-                "Tüm mümkün sonuçların olasılıkları toplamı daima <strong>1</strong>'dir.",
-                "<strong>Beklenen Değer:</strong> <code>E(X) = Σ x · P(x)</code> (her değeri olasılığıyla çarpıp topla).",
-                "<strong>Sürekli dağılım adı:</strong> Olasılık yoğunluk fonksiyonu."
-              ]}
+              {
+                h: "1. Olasılık Dağılımı & Beklenen Değer E(X)",
+                list: [
+                  "<strong>3 Şart:</strong> Her olasılık <code>0</code> veya pozitif olmalı; tüm olasılıkların toplamı tam <strong>1</strong> olmalı; sonuçlar birbirinden ayrık (bağdaşmayan) olmalı.",
+                  "<strong>Beklenen Değer E(X):</strong> Uzun vadede ortalama kaç getiri/puan beklediğimizi gösterir. Formül: <code>E(X) = Σ x_i · P(x_i)</code> (Her değeri olasılığıyla çarp ve topla!)."
+                ]
+              },
+              {
+                h: "2. Adım Adım Çözümlü Örnek",
+                list: [
+                  "<strong>Örnek:</strong> Bir piyango biletinde %80 olasılıkla 0 TL, %15 olasılıkla 20 TL, %5 olasılıkla 100 TL çıkıyor. Beklenen kazanç?",
+                  "<strong>1. Adım:</strong> Her sonucu olasılığıyla çarp: <code>(0 × 0,80) + (20 × 0,15) + (100 × 0,05)</code>.",
+                  "<strong>2. Adım:</strong> Topla: <code>0 + 3 + 5 = 8 TL</code>!"
+                ]
+              }
             ],
-            traps: ["Sigorta sorularında prim düşülerek <strong>net kayıp</strong> yazılır (10 TL prim, 1000 TL tazminat → -990 TL)."],
+            traps: [
+              "Sigorta/bilet sorusunda <strong>net kazanç</strong> soruluyorsa ödenen prim/bilet parasını düşmeyi unutma!",
+              "Sürekli değişkenin dağılımına <strong>olasılık yoğunluk fonksiyonu</strong> denir."
+            ],
             questions: [
-              { q: "Olasılık dağılımında tüm olasılıkların toplamı kaç olmalıdır?", opts: ["0", "0,5", "1", "n"], ans: 2, exp: "Tam sistem olasılığı 1'dir." },
-              { q: "0 puan (0,30), 1 puan (0,20), 3 puan (0,50) olan takımın beklenen puanı?", opts: ["1,5", "1,7", "1,8", "2,0"], ans: 1, exp: "0×0,3 + 1×0,2 + 3×0,5 = 1,7." },
-              { q: "Sürekli bir tesadüfi değişkenin olasılık dağılımına ne ad verilir?", opts: ["Kesikli dağılım", "Olasılık yoğunluk fonksiyonu", "Matematik ümit", "Evrensel küme"], ans: 1, exp: "Olasılık yoğunluk fonksiyonu." }
+              { q: "Bir X değişkeni 10 (olasılık 0,4), 20 (olasılık 0,4) ve 30 (olasılık 0,2) değerlerini alıyorsa E(X) kaçtır?", opts: ["18", "20", "16", "22"], ans: 0, exp: "10×0,4 + 20×0,4 + 30×0,2 = 4 + 8 + 6 = 18." },
+              { q: "Bir olasılık dağılımında X=1 için P=0,25, X=2 için P=0,45 ise X=3 için olasılık kaç olmalıdır?", opts: ["0,20", "0,30", "0,35", "0,70"], ans: 1, exp: "Toplam 1 olmalı: 1 - (0,25 + 0,45) = 0,30." },
+              { q: "Bir satıcının günde 0 ürün satma olasılığı 0,2, 2 ürün satma olasılığı 0,5, 4 ürün satma olasılığı 0,3 ise günlük beklenen satışı kaçtır?", opts: ["2,0", "2,2", "2,4", "3,0"], ans: 1, exp: "0×0,2 + 2×0,5 + 4×0,3 = 0 + 1,0 + 1,2 = 2,2." },
+              { q: "Aşağıdakilerden hangisi bir olasılık dağılımı OLAMAZ?", opts: ["0,2 - 0,5 - 0,3", "0,1 - 0,9", "-0,2 - 0,7 - 0,5", "0,25 - 0,25 - 0,50"], ans: 2, exp: "Olasılık hiçbir zaman negatif (-0,2) olamaz." },
+              { q: "Bir hilesiz zar atışında üste gelen sayının beklenen değeri E(X) kaçtır?", opts: ["3", "3,5", "4", "6"], ans: 1, exp: "(1+2+3+4+5+6)/6 = 21/6 = 3,5." },
+              { q: "Sürekli bir tesadüfi değişkenin dağılımına literatürde ne ad verilir?", opts: ["Basit seri", "Olasılık yoğunluk fonksiyonu", "Kesikli dağılım", "Parametre"], ans: 1, exp: "Sürekli değişkenin olasılık dağılımı olasılık yoğunluk fonksiyonudur." }
             ]
           },
           {
-            id: 12, title: "Ünite 12: Normal Dağılım", sub: "Çan eğrisi ve 0'dan z'ye tablo okuma kuralları",
+            id: 12,
+            title: "Ünite 12: Normal Dağılım (Çan Eğrisi & Z Tablosu)",
+            sub: "z = (X - μ) / σ ve 0'dan z'ye tablo okumanın 4 kolay kuralı",
             cards: [
-              { h: "1. Z Tablosu Kuralları", list: [
-                "Toplam alan <strong>1</strong>; ortalama tam ortadan <strong>0,5 / 0,5</strong> böler.",
-                "<strong>Bu dersteki Z tablosu 0 ile z arasını verir!</strong>",
-                "Sağ/sol uç kuyruk için <strong>0,5 - tablo</strong>; ters işaretli iki z arası <strong>toplanır</strong>."
-              ]}
+              {
+                h: "1. Z Tablosu Nasıl Okunur? (En Çok Korkulan Konu!)",
+                p: "Çan eğrisinin toplam alanı <strong>1</strong>'dir; tam ortası (ortalama <code>μ</code>) alanı <strong>0,5 sol</strong> ve <strong>0,5 sağ</strong> diye ikiye böler. <strong>AUZEF kitabındaki tablo 0'dan z'ye kadar olan alanı verir!</strong>",
+                list: [
+                  "<strong>1. Adım (z'yi bul):</strong> <code>z = (Verilen Sayı - Ortalama) / Standart Sapma</code>.",
+                  "<strong>Kural A (Orta ile z arası):</strong> Tablodan okuduğun sayıyı <strong>aynen</strong> yaz.",
+                  "<strong>Kural B (Dış uç kuyruk: 'Şundan BÜYÜK' veya 'Eksiden KÜÇÜK'):</strong> <code>0,5 - Tablo Değeri</code> yap!",
+                  "<strong>Kural C (Ortalamayı kapsayan büyük alan: 'Artıdan KÜÇÜK' veya 'Eksiden BÜYÜK'):</strong> <code>0,5 + Tablo Değeri</code> yap!",
+                  "<strong>Kural D (İki z arası):</strong> İşaretler tersse (- ve +) tabloları <strong>TOPLA</strong>; aynıysa (ikisi de +) büyükten küçüğü <strong>ÇIKAR</strong>."
+                ]
+              },
+              {
+                h: "2. Adım Adım Çözümlü Örnek",
+                list: [
+                  "<strong>Soru:</strong> Ortalama <code>50</code>, standart sapma <code>10</code>. Bir kişinin <code>65</code>'ten <strong>büyük</strong> alma olasılığı? (Tabloda <code>z=1,50 → 0,4332</code>).",
+                  "<strong>1. Adım:</strong> <code>z = (65 - 50) / 10 = +1,50</code>.",
+                  "<strong>2. Adım:</strong> '65'ten büyük' sağdaki uç kuyruk olduğu için (Kural B): <code>0,5 - 0,4332 = 0,0668</code> (%6,68)!"
+                ]
+              }
             ],
-            traps: ["Tek kuyrukta <code>1 - tablo</code> değil <strong><code>0,5 - tablo</code></strong> yapılır!"],
+            traps: [
+              "Sağ veya sol tek kuyrukta <code>1 - tablo</code> değil, <strong><code>0,5 - tablo</code></strong> yapılır!",
+              "Sürekli dağılımda tek noktanın olasılığı 0'dır; yani <code>P(X < 60)</code> ile <code>P(X ≤ 60)</code> aynıdır."
+            ],
             questions: [
-              { q: "Ortalaması 75, standart sapması 7 olan dağılımda 80 değerinin z skoru?", opts: ["-0,71", "0,71", "0,85", "0,65"], ans: 1, exp: "(80 - 75) / 7 ≈ +0,71." },
-              { q: "z=1,25 (0,3944) ve z=1,20 (0,3849) için P(-1,25 ≤ z ≤ 1,20) kaçtır?", opts: ["0,7445", "0,7558", "0,7793", "0,0095"], ans: 2, exp: "Ters işaretli olduğu için toplanır: 0,3944 + 0,3849 = 0,7793." },
-              { q: "Ort=2700, σ=300 iken 3300'den fazla olma olasılığı? (z=2 için tablo 0,4772)", opts: ["0,4772", "0,0228", "0,9772", "0,0554"], ans: 1, exp: "z=2; kuyruk = 0,5 - 0,4772 = 0,0228." }
+              { q: "Ortalaması 100, standart sapması 20 olan normal dağılımda 130 değerinin z-skoru kaçtır?", opts: ["+1,0", "+1,5", "-1,5", "+2,0"], ans: 1, exp: "z = (130 - 100) / 20 = 30 / 20 = +1,5." },
+              { q: "Aynı dağılımda (Ort=100, σ=20) 130'dan BÜYÜK olma olasılığı nedir? (z=1,5 için tablo: 0,4332)", opts: ["0,4332", "0,9332", "0,0668", "0,5668"], ans: 2, exp: "Sağ kuyruk: 0,5 - 0,4332 = 0,0668." },
+              { q: "Ort=100, σ=20 iken 130'dan KÜÇÜK olma olasılığı nedir? (z=1,5 için tablo: 0,4332)", opts: ["0,4332", "0,9332", "0,0668", "0,5000"], ans: 1, exp: "Sol yarı (0,5) + 0 ile 1,5 arası (0,4332) = 0,9332." },
+              { q: "z=-1,00 (0,3413) ile z=+2,00 (0,4772) arasındaki P(-1 ≤ z ≤ 2) alanı kaçtır?", opts: ["0,1359", "0,8185", "0,5000", "0,6587"], ans: 1, exp: "İşaretler ters (- ve +) olduğu için toplanır: 0,3413 + 0,4772 = 0,8185." },
+              { q: "z=+1,00 (0,3413) ile z=+2,00 (0,4772) arasındaki P(1 ≤ z ≤ 2) alanı kaçtır?", opts: ["0,8185", "0,1359", "0,3413", "0,4772"], ans: 1, exp: "İki z aynı tarafta (+ ve +) olduğu için çıkarılır: 0,4772 - 0,3413 = 0,1359." },
+              { q: "1000 kişilik bir sınavda istenen aralıktaki olasılık 0,1587 bulunduysa, bu aralıkta yaklaşık kaç kişi beklenir?", opts: ["15,87", "159", "841", "500"], ans: 1, exp: "E(X) = n × p = 1000 × 0,1587 = 158,7 ≈ 159 kişi." }
             ]
           },
           {
-            id: 13, title: "Ünite 13: Basit İndeksler", sub: "Sabit vs Değişik esaslı indeks ve baz yıl değişimi",
+            id: 13,
+            title: "Ünite 13: Basit İndeksler",
+            sub: "Sabit esaslı, Değişik esaslı ve Baz yıl değiştirme formülleri",
             cards: [
-              { h: "1. Basit İndeks Formülleri", list: [
-                "<strong>Sabit Esaslı:</strong> <code>(F_i / F_0) · 100</code> (baz yılın indeksi daima <strong>100</strong>!).",
-                "<strong>Değişik Esaslı:</strong> <code>(F_i / F_{i-1}) · 100</code> (bir önceki yıla göre değişim).",
-                "<strong>Sabitten Değişiğe:</strong> <code>(SEİ_i / SEİ_{i-1}) · 100</code>."
-              ]}
+              {
+                h: "1. Üç Temel Formül",
+                list: [
+                  "<strong>Sabit Esaslı İndeks (SEİ):</strong> Hep aynı baz yıla böl: <code>SEİ_i = (F_i / F_0) · 100</code>. Baz yılın indeksi daima <strong>100</strong>'dür.",
+                  "<strong>Değişik Esaslı / Zincirleme (DEİ):</strong> Her yılı bir önceki yıla böl: <code>DEİ_i = (F_i / F_{i-1}) · 100</code>.",
+                  "<strong>Sabitten Değişiğe Geçiş:</strong> <code>DEİ_i = (SEİ_i / SEİ_{i-1}) · 100</code>.",
+                  "<strong>Baz Yılı Değiştirme:</strong> Her eski indeksi, yeni baz seçilen yılın eski indeksine bölüp 100 ile çarp."
+                ]
+              },
+              {
+                h: "2. Adım Adım Çözümlü Örnek",
+                list: [
+                  "<strong>Fiyatlar:</strong> 2021 = <code>20 TL</code> (Baz), 2022 = <code>25 TL</code>, 2023 = <code>30 TL</code>.",
+                  "<strong>SEİ 2023 (2021=100 bazlı):</strong> <code>(30 / 20) × 100 = 150</code> (2021'e göre %50 artış!).",
+                  "<strong>DEİ 2023:</strong> <code>(30 / 25) × 100 = 120</code> (2022'ye göre %20 artış!)."
+                ]
+              }
             ],
-            traps: ["Baz yıl olarak seçilen yılın indeksi fiyatı ne olursa olsun <strong>daima 100</strong>'dür."],
+            traps: [
+              "DEİ = 120 demek, 'baz yıla göre %20 arttı' değil, <strong>bir önceki yıla göre %20 arttı</strong> demektir!",
+              "Baz yılın sabit esaslı indeksi her zaman <strong>100</strong>'dür."
+            ],
             questions: [
-              { q: "Hangisi 'esas alınan döneme göre' indeks türlerinden biridir?", opts: ["Basit", "Bileşik", "Sabit esaslı", "Tartılı"], ans: 2, exp: "Esas alınan döneme göre: Sabit ve Değişik esaslı." },
-              { q: "2014=100, 2015=117,65, 2016=147,06 iken baz yıl 2016 yapılırsa 2015 kaç olur?", opts: ["68", "80", "100", "125"], ans: 1, exp: "(117,65 / 147,06) × 100 ≈ 80." },
-              { q: "SEİ: 2014=100, 2015=120, 2016=144 ise 2016 değişik esaslı indeksi kaçtır?", opts: ["144", "120", "124", "83,33"], ans: 1, exp: "(144 / 120) × 100 = 120." }
+              { q: "Bir ürünün fiyatı 2021'de 40 TL, 2022'de 50 TL, 2023'te 60 TL ise 2021=100 bazlı 2023 sabit esaslı indeksi kaçtır?", opts: ["120", "125", "150", "160"], ans: 2, exp: "(60 / 40) × 100 = 150." },
+              { q: "Aynı verilerde (2021=40, 2022=50, 2023=60) 2023 yılının değişik esaslı indeksi kaçtır?", opts: ["150", "120", "125", "110"], ans: 1, exp: "Bir önceki yıla (50) bölünür: (60 / 50) × 100 = 120." },
+              { q: "Sabit esaslı indeksler 2020=100, 2021=125, 2022=150 ise 2022 yılının değişik esaslı indeksi kaçtır?", opts: ["150", "125", "120", "125"], ans: 2, exp: "DEİ_2022 = (150 / 125) × 100 = 120." },
+              { q: "2020=100, 2021=160, 2022=200 olan sabit indekslerde baz yıl 2021=100 yapılırsa 2022 indeksi kaç olur?", opts: ["125", "80", "140", "160"], ans: 0, exp: "(200 / 160) × 100 = 125." },
+              { q: "Bir malın 2024 yılı sabit esaslı indeksi 138 çıkarsa bunun yorumu nedir?", opts: ["Fiyat 138 TL olmuştur", "Baz yıla göre fiyat %38 artmıştır", "Bir önceki yıla göre %38 artmıştır", "Fiyat %138 artmıştır"], ans: 1, exp: "138 - 100 = %38 artış (baz yıla göre)." },
+              { q: "Baz yıl olarak aşağıdakilerden hangisinin seçilmesi DOĞRU DEĞİLDİR?", opts: ["Normal ekonomik koşulların olduğu yakın bir yıl", "Ağır ekonomik kriz veya savaş yılı", "Verilerin tam ve güvenilir olduğu yıl", "Fiyatların istikrarlı olduğu yıl"], ans: 1, exp: "Kriz veya olağanüstü yıllar baz yıl seçilmez." }
             ]
           },
           {
-            id: 14, title: "Ünite 14: Bileşik İndeksler", sub: "Laspeyres, Paasche ve Fisher İndeksleri",
+            id: 14,
+            title: "Ünite 14: Bileşik İndeksler (Laspeyres, Paasche, Fisher)",
+            sub: "Tartısız indeksler ve 3 büyük tartılı indeks formülü",
             cards: [
-              { h: "1. Üç Büyük Tartılı İndeks", list: [
-                "<strong>Laspeyres:</strong> Başlangıç dönemi miktarını (<code>M_0</code>) tartı alır; artışı olduğundan yüksek gösterir.",
-                "<strong>Paasche:</strong> İncelenen dönem miktarını (<code>M_i</code>) tartı alır; artışı olduğundan düşük gösterir.",
-                "<strong>Fisher İndeksi:</strong> Laspeyres ve Paasche'nin <strong>geometrik ortalamasıdır</strong>: <code>√(I_L · I_P)</code>."
-              ]}
+              {
+                h: "1. Üç Büyük Tartılı İndeks (Çok Kolay Kodlama!)",
+                list: [
+                  "<strong>Laspeyres (<code>I_L</code>):</strong> Başlangıç dönemi miktarını (<code>M_0</code>) tartı alır: <code>I_L = [Σ(F_i · M_0) / Σ(F_0 · M_0)] · 100</code>. Fiyat artışını olduğundan biraz <strong>yüksek</strong> gösterir.",
+                  "<strong>Paasche (<code>I_P</code>):</strong> İncelenen dönem miktarını (<code>M_i</code>) tartı alır: <code>I_P = [Σ(F_i · M_i) / Σ(F_0 · M_i)] · 100</code>. Fiyat artışını olduğundan biraz <strong>düşük</strong> gösterir.",
+                  "<strong>Fisher (<code>I_F</code>):</strong> İkisinin tam ortasındaki <strong>geometrik ortalamasıdır</strong>: <code>I_F = √(I_L · I_P)</code>!"
+                ]
+              },
+              {
+                h: "2. Adım Adım Çözümlü Örnek",
+                list: [
+                  "<strong>Soru 1 (Laspeyres):</strong> A malı (<code>F_0=10, M_0=5, F_1=12</code>), B malı (<code>F_0=20, M_0=2, F_1=25</code>).",
+                  "<strong>Pay (<code>Σ F_1·M_0</code>):</strong> <code>(12×5) + (25×2) = 60 + 50 = 110</code>.",
+                  "<strong>Payda (<code>Σ F_0·M_0</code>):</strong> <code>(10×5) + (20×2) = 50 + 40 = 90</code> → <code>I_L = (110/90)×100 = 122,22</code>.",
+                  "<strong>Soru 2 (Fisher):</strong> <code>I_L = 160</code>, <code>I_P = 90</code> ise <code>I_F = √(160 × 90) = √14400 = 120</code>!"
+                ]
+              }
             ],
-            traps: ["Laspeyres = <strong>M_0</strong> (baz miktar), Paasche = <strong>M_i</strong> (cari miktar), Fisher = <strong>geometrik ortalama</strong>!"],
+            traps: [
+              "<strong>L</strong>aspeyres = Başlangıç (<code>M_0</code>), <strong>P</strong>aasche = Şimdiki/Cari (<code>M_i</code>), <strong>F</strong>isher = Geometrik ortalama (<code>√(I_L·I_P)</code>).",
+              "Aritmetik ortalama temelli <strong>tartısız bileşik indekslerde</strong> sabitten değişiğe geçiş yapılamaz!"
+            ],
             questions: [
-              { q: "Başlangıç dönemi miktarlarını (M_0) tartı olarak alan indeks hangisidir?", opts: ["Paasche", "Laspeyres", "Fisher", "Basit"], ans: 1, exp: "Laspeyres M_0'ı, Paasche M_i'yi tartı alır." },
-              { q: "Laspeyres ile Paasche indekslerinin geometrik ortalaması olan indeks?", opts: ["Tartısız indeks", "Fisher indeksi", "Sabit indeks", "Zincirleme"], ans: 1, exp: "Fisher indeksi = √(I_L × I_P)." },
-              { q: "İncelenen (cari) dönem miktarlarını (M_i) tartı alan indeks hangisidir?", opts: ["Laspeyres", "Paasche", "Basit", "Değişik"], ans: 1, exp: "Paasche cari dönem miktarını kullanır." }
+              { q: "Laspeyres fiyat indeksi 125, Paasche fiyat indeksi 80 ise Fisher ideal indeksi kaçtır?", opts: ["102,5", "100", "95", "110"], ans: 1, exp: "I_F = √(125 × 80) = √10000 = 100." },
+              { q: "Aşağıdakilerden hangisi tartı olarak başlangıç dönemi miktarlarını (M_0) kullanır ve artışı olduğundan yüksek gösterme eğilimindedir?", opts: ["Paasche", "Fisher", "Laspeyres", "Tartısız bileşik"], ans: 2, exp: "Laspeyres M_0'ı kullanır ve artışı olduğundan yüksek gösterir." },
+              { q: "Σ(F_i · M_i) = 360 ve Σ(F_0 · M_i) = 300 ise Paasche fiyat indeksi kaçtır?", opts: ["120", "83,33", "110", "160"], ans: 0, exp: "I_P = (360 / 300) × 100 = 120." },
+              { q: "Σ(F_1 · M_0) = 240 ve Σ(F_0 · M_0) = 200 ise Laspeyres fiyat indeksi kaçtır?", opts: ["120", "140", "83,3", "115"], ans: 0, exp: "I_L = (240 / 200) × 100 = 120." },
+              { q: "İncelenen (cari) dönem miktarlarını (M_i) tartı alan ve her yıl paydası değişen indeks hangisidir?", opts: ["Laspeyres", "Paasche", "Sabit basit", "Tartısız"], ans: 1, exp: "Paasche cari dönem miktarlarını (M_i) kullandığı için her yıl paydası yeniden hesaplanır." },
+              { q: "Üç maddeli bir sepette tartısız sabit esaslı basit indeksler 110, 120 ve 130 ise tartısız bileşik indeks kaçtır?", opts: ["120", "115", "130", "360"], ans: 0, exp: "Tartısız bileşik indekste aritmetik ortalama alınır: (110+120+130)/3 = 120." }
             ]
           }
         ]
@@ -2947,4 +3224,5 @@
   </script>
 </body>
 </html>
+
 
